@@ -12,8 +12,9 @@ The lists below are truncated for readability. Full history lives in `design-sys
 
 ## Recent updates
 
-_Showing 20 of 287._
+_Showing 20 of 288._
 
+- **update:** 
 - **update:** 
 - **update:** 
 - **update:** 
@@ -33,11 +34,14 @@ _Showing 20 of 287._
 - **chipclickable-brand-soft-prop-refs:** ChipClickable brand + soft: rebind showLeadingIcon, showAvatar, showDeleteAction, leadingIcon, label to match other intents.
 - **chipclickable-soft-surface-0:** ChipClickable soft base remapped to color/background-surface/0 (was surface/2); Plus Darker overlays unchanged.
 - **chipclickable-soft-state-blend:** ChipClickable soft states keep surface/0 base with Plus Darker interactive overlays (same dual-layer rule as brand/feedback).
-- **chipclickable-brand-state-blend:** ChipClickable brand states use Plus Darker overlays (interactive/* on brand base), matching feedback intents.
 
 ## History
 
-_Showing 40 of 284, grouped by date._
+_Showing 40 of 285, grouped by date._
+
+### 2026-11-30
+
+- **tokens:** color/border/2 re-aliased from graph (#C0C0C0) to primitive-colors/platinum (#D6D6D6, 1.42:1 on surface/0) — visible area demarcation, softer than graph and clearly apart from border/1 (#727688). Figma VariableID:45:5193.
 
 ### 2026-11-25
 
@@ -113,7 +117,3 @@ _Showing 40 of 284, grouped by date._
 - **storybook-brandlogo-audit-apply:** BrandLogo audit apply: rename logo→BrandLogo; Tipo→type (Style→extended); With TM→showTrademark (true|false); AI-READY EN; layer hygiene; brand/logo frame; seed docs synced. Sparse: app×showTrademark=true unpublished.
 - **tokens-brand-blue-correct-hex:** Tokens: primitive-colors/brand-blue #4967EE → #5A78FF; brand-blue-72 → #5A78FFB8; background-surface/brand|brand-muted + color/palette/brand synced (palette/brand aliases brand-blue). text/brand stays sapphire; actions/primary stays azure-wave. Docs + Figma descriptions synced.
 - **tokens-palette-brand-azure-wave:** Tokens: color/palette/brand remapped sapphire #516CE7 → azure-wave #4C6BF8 (aligned with color/actions/primary). text/brand stays sapphire (WCAG); background-surface/brand stays brand-blue. Docs + brandSurface note synced.
-
-### 2026-08-18
-
-- **poppins-typography-tokens:** Global Poppins: emit font-family/font-weight/typography CSS vars; bundle latin+latin-ext woff2; Storybook canvas inherits --font-family-base.
