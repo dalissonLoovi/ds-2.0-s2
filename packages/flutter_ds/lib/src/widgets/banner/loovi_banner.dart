@@ -21,7 +21,8 @@ enum LooviBannerEmphasis { primary, secondary }
 /// Paint (mode app-cliente):
 /// - shell: fill `color/background-feedback-primary/{status}` (emphasis
 ///   primary) or `color/background-feedback-secondary/{status}` (secondary);
-///   info primary = `background-feedback-primary/info`. Radius
+///   status=info uses the `system` feedback family on both emphases
+///   (`background-feedback-primary|secondary/system`, Figma 2026-12-10). Radius
 ///   `border/radius/300`, padding-x `spacing/200`, gap messageContent →
 ///   action `spacing/100` (Figma itemSpacing 8 unbound — reported).
 /// - messageContent: min height `spacing/400`, padding-y `spacing/100` (the
@@ -97,14 +98,14 @@ class LooviBanner extends StatelessWidget {
       return switch (s) {
         LooviBannerStatus.success => c.backgroundFeedbackSecondarySuccess,
         LooviBannerStatus.warning => c.backgroundFeedbackSecondaryWarning,
-        LooviBannerStatus.info => c.backgroundFeedbackSecondaryInfo,
+        LooviBannerStatus.info => c.backgroundFeedbackSecondarySystem,
         LooviBannerStatus.danger => c.backgroundFeedbackSecondaryDanger,
       };
     }
     return switch (s) {
       LooviBannerStatus.success => c.backgroundFeedbackPrimarySuccess,
       LooviBannerStatus.warning => c.backgroundFeedbackPrimaryWarning,
-      LooviBannerStatus.info => c.backgroundFeedbackPrimaryInfo,
+      LooviBannerStatus.info => c.backgroundFeedbackPrimarySystem,
       LooviBannerStatus.danger => c.backgroundFeedbackPrimaryDanger,
     };
   }

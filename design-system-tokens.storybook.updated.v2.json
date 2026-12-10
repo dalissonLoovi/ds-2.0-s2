@@ -697,9 +697,14 @@
             "Typography",
             "02. Product Theme"
         ],
-        "storybookUpdatedAt": "2026-11-30T17:35:04.642Z",
-        "storybookRevision": "2026-11-30-border-2-platinum",
+        "storybookUpdatedAt": "2026-12-10T17:43:36.729Z",
+        "storybookRevision": "2026-12-10-banner-info-system",
         "changelog": [
+            {
+                "date": "2026-12-10",
+                "type": "component",
+                "summary": "Banner: status=info background now uses the system feedback family on both emphases (background-feedback-primary/system and background-feedback-secondary/system), as changed in Figma — React CSS, Flutter LooviBanner, tests and goldens aligned."
+            },
             {
                 "date": "2026-11-30",
                 "type": "tokens",
@@ -6596,10 +6601,10 @@
                 "reactPackage": "@ds/react",
                 "reactImplemented": true,
                 "tokenRules": [
-                    "emphasis=primary uses color/background-feedback-primary/{status}; emphasis=secondary uses color/background-feedback-secondary/{status} (info→teal-2, system→azure-2); content text/primary on both."
+                    "emphasis=primary uses color/background-feedback-primary/{status}; emphasis=secondary uses color/background-feedback-secondary/{status}; status=info maps to the system family (…/system) on both emphases; content text/primary on both."
                 ],
                 "rules": {
-                    "infoPrimary": "status=info emphasis=primary → color/background-feedback-primary/info (was bound to …/system until 2026-11-23).",
+                    "infoPrimary": "status=info uses the system feedback family on both emphases: primary → color/background-feedback-primary/system, secondary → color/background-feedback-secondary/system (Figma 2026-12-10; info family was used from 2026-11-23 to 2026-12-10).",
                     "action": "action = Button variant=text size=sm intent=primary, label text/primary on every status/emphasis — danger included (React aligned 2026-11-24; was intent=danger on secondary danger)."
                 }
             },
@@ -12057,6 +12062,7 @@
             }
         },
         "recentUpdates": [
+            "Banner: status=info background now uses the system feedback family on both emphases (background-feedback-primary/system and background-feedback-secondary/system), as changed in Figma — React CSS, Flutter LooviBanner, tests and goldens aligned.",
             "color/border/2 re-aliased from graph (#C0C0C0) to primitive-colors/platinum (#D6D6D6, 1.42:1 on surface/0) — visible area demarcation, softer than graph and clearly apart from border/1 (#727688). Figma VariableID:45:5193.",
             "color/border/2 re-aliased from ash (#EBEBEB, 1.16:1 on surface/0) to primitive-colors/graph (#C0C0C0, 1.78:1) — area demarcation was too faint. Affects every product (dividers, outlined cards/chips, tracks, disabled field strokes); border/1 (#727688, 4.4:1) stays the interactive outline. Figma VariableID:45:5193.",
             "Illustrations in code: all 60 components of the Figma page \"Ilustrações e animações\" (4326:1764) exported as cleaned SVG — Flutter LooviIllustration(LooviIllustrations.*) + gallery (Widgetbook, golden) and React <Illustration name=\"group/name\" /> (lazy per file) + Storybook \"Foundations/Illustrations\"; React ListItemLeading/TrailingIllustration and VehicleSummaryCard now render real art. Credit-card illustrations use the placeholder cardholder \"NOME SOBRENOME\" (Figma updated). Manifest packages/flutter_ds/tool/illustrations.json; regenerate with npm run flutter:illustrations.",

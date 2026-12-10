@@ -48,7 +48,8 @@
 }
 
 .emphasis-primary.status-info {
-  background: var(--color-background-feedback-primary-info);
+  /* Figma 2026-12-10: status=info uses the system feedback family (both emphases). */
+  background: var(--color-background-feedback-primary-system);
 }
 
 .emphasis-primary.status-danger {
@@ -64,7 +65,7 @@
 }
 
 .emphasis-secondary.status-info {
-  background: var(--color-background-feedback-secondary-info);
+  background: var(--color-background-feedback-secondary-system);
 }
 
 .emphasis-secondary.status-danger {

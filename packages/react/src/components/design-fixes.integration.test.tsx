@@ -225,7 +225,7 @@ describe('Alert layout + colours (2026-11-23-design-fixes)', () => {
 describe('Banner info (2026-11-23-design-fixes)', () => {
   it('status=info emphasis=primary uses background-feedback-primary/info', () => {
     expect(ruleBody(bannerCss, '.emphasis-primary.status-info {')).toContain(
-      'var(--color-background-feedback-primary-info)',
+      'var(--color-background-feedback-primary-system)',
     );
   });
 });

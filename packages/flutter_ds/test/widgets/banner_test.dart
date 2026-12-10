@@ -74,13 +74,13 @@ void main() {
             ? switch (s) {
                 LooviBannerStatus.success => c.backgroundFeedbackPrimarySuccess,
                 LooviBannerStatus.warning => c.backgroundFeedbackPrimaryWarning,
-                LooviBannerStatus.info => c.backgroundFeedbackPrimaryInfo,
+                LooviBannerStatus.info => c.backgroundFeedbackPrimarySystem,
                 LooviBannerStatus.danger => c.backgroundFeedbackPrimaryDanger,
               }
             : switch (s) {
                 LooviBannerStatus.success => c.backgroundFeedbackSecondarySuccess,
                 LooviBannerStatus.warning => c.backgroundFeedbackSecondaryWarning,
-                LooviBannerStatus.info => c.backgroundFeedbackSecondaryInfo,
+                LooviBannerStatus.info => c.backgroundFeedbackSecondarySystem,
                 LooviBannerStatus.danger => c.backgroundFeedbackSecondaryDanger,
               };
         expect(d.color, expected);
