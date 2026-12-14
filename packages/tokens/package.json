@@ -8,10 +8,12 @@
   "exports": {
     ".": "./dist/tokens.css",
     "./tokens.css": "./dist/tokens.css",
-    "./tokens.json": "./dist/tokens.json"
+    "./tokens.json": "./dist/tokens.json",
+    "./product-theme.resolved.json": "./product-theme.resolved.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "product-theme.resolved.json"
   ],
   "scripts": {
     "build": "node ./scripts/generate-tokens.mjs",

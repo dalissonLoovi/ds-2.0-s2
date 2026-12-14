@@ -72,7 +72,8 @@ class _LooviCardItemSurfaceState extends State<LooviCardItemSurface> {
   @override
   Widget build(BuildContext context) {
     final t = LooviTokens.of(context);
-    final radius = BorderRadius.circular(t.radius.s300);
+    // product-theme `component/card/container/radius` (→ border/radius/300).
+    final radius = BorderRadius.circular(t.component.card.containerRadius);
     final surface = _surface(t);
 
     // dragged: stateLayer `interactive/selected` (opaque) over the surface;

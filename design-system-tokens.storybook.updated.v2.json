@@ -7,11 +7,11 @@
         "figmaUrl": "https://www.figma.com/design/mHm12Zu9tgNmaSYnooihE5/-DS--2.0---S2?node-id=3104-2940",
         "exportedAt": "2026-07-21T12:00:00-03:00",
         "revision": "2026-07-21-painel-home-tokens",
-        "variableCount": 303,
+        "variableCount": 306,
         "textStyleCount": 50,
         "effectStyleCount": 9,
         "painelHomeTokenMap": {
-            "headerBrand": "color/actions/primary (azure-wave)",
+            "headerBrand": "color/actions/primary (sapphire #516CE7)",
             "pageTiles": "color/background-surface/2 (cloud-blue)",
             "bodyGradientComposition": [
                 "color/background-surface/2",
@@ -32,6 +32,24 @@
             "cardRadius": "border/radius/400"
         },
         "newVariables": [
+            {
+                "name": "primitive-colors/white-16",
+                "id": "VariableID:5529:65",
+                "resolvedType": "COLOR",
+                "note": "white @ 16% alpha; aliased by color/background-surface/on-brand-subtle; scopes [] (primitive)"
+            },
+            {
+                "name": "color/background-surface/on-brand-subtle",
+                "id": "VariableID:5529:66",
+                "resolvedType": "COLOR",
+                "note": "AppHeader avatar on brand (site-loovi|app-cliente); FRAME_FILL/SHAPE_FILL"
+            },
+            {
+                "name": "component/card/container/radius",
+                "id": "VariableID:5529:67",
+                "resolvedType": "FLOAT",
+                "note": "product-theme card radius; all modes border/radius/300; CORNER_RADIUS"
+            },
             {
                 "name": "color/background-surface/brand-muted",
                 "id": "VariableID:4718:3",
@@ -664,7 +682,7 @@
                     "Need a validation or selection border? → color/border-feedback/{success|danger|primary}"
                 ]
             },
-            "brandSurface": "color/background-surface/brand (#5A78FF via primitive-colors/brand-blue) for solid brand chrome backgrounds (FRAME_FILL|SHAPE_FILL). color/palette/brand also aliases brand-blue (#5A78FF). Do not use for text (text/brand = sapphire #516CE7) or primary actions (color/actions/primary = azure-wave #4C6BF8).",
+            "brandSurface": "color/background-surface/brand (#5A78FF via primitive-colors/brand-blue) for solid brand chrome backgrounds (FRAME_FILL|SHAPE_FILL). color/palette/brand also aliases brand-blue (#5A78FF). Do not use for text (text/brand = sapphire #516CE7) or primary actions (color/actions/primary = sapphire #516CE7, re-aliased from azure-wave #4C6BF8 on 2026-11-23 for WCAG).",
             "surfaceCanvas": "Page/canvas fills use color/background-surface/0 → primitive-colors/canvas (#FCFCFE). Absolute white (primitive-colors/white) is reserved for text/on-color and true-white chrome — not full-page backgrounds.",
             "feedbackColorRule": {
                 "addedAt": "2026-11-23",
@@ -697,9 +715,14 @@
             "Typography",
             "02. Product Theme"
         ],
-        "storybookUpdatedAt": "2026-12-10T17:43:36.729Z",
-        "storybookRevision": "2026-12-10-banner-info-system",
+        "storybookUpdatedAt": "2026-12-14T18:25:49.899Z",
+        "storybookRevision": "2026-12-14-product-theme-card-avatar",
         "changelog": [
+            {
+                "date": "2026-12-14",
+                "type": "tokens",
+                "summary": "Product theme: new component/card/container/radius (all modes → border/radius/300, bound on CardHorizontal, CardStacked and Card*Item in Figma); AppHeader avatar on site-loovi|app-cliente now aliases new semantic color/background-surface/on-brand-subtle (primitive-colors/white-16). Docs: color/actions/primary described as sapphire #516CE7 (governance brandSurface, palette/brand, painelHomeTokenMap). New machine-readable export packages/tokens/product-theme.resolved.json."
+            },
             {
                 "date": "2026-12-10",
                 "type": "component",
@@ -2137,7 +2160,7 @@
                 "app-cliente"
             ],
             "summary": "Multi-product theming for S2. One published component master stays mode-aware via product-theme aliases — switch escritorio-virtual | site-loovi | app-cliente to preview. Do not fork components per product; do not hardcode product fills/radii on themed slots.",
-            "variableCount": 23,
+            "variableCount": 24,
             "byComponent": {
                 "AppHeader": [
                     "component/app-header/inverse/background",
@@ -2180,6 +2203,24 @@
                 "SectionHeader": [
                     "component/section-header/action/background",
                     "component/section-header/action/radius"
+                ],
+                "Card": [
+                    "component/card/container/radius"
+                ],
+                "CardHorizontal": [
+                    "component/card/container/radius"
+                ],
+                "CardStacked": [
+                    "component/card/container/radius"
+                ],
+                "CardElevatedItem": [
+                    "component/card/container/radius"
+                ],
+                "CardFilledItem": [
+                    "component/card/container/radius"
+                ],
+                "CardOutlinedItem": [
+                    "component/card/container/radius"
                 ]
             },
             "tokens": [
@@ -2227,8 +2268,8 @@
                     "binds": "Avatar fill on hierarchy=global × appearance=inverse",
                     "aliasByMode": {
                         "escritorio-virtual": "color/background-surface/3",
-                        "site-loovi": "rgba(255,255,255,0.16)",
-                        "app-cliente": "rgba(255,255,255,0.16)"
+                        "site-loovi": "color/background-surface/on-brand-subtle",
+                        "app-cliente": "color/background-surface/on-brand-subtle"
                     }
                 },
                 {
@@ -2458,17 +2499,30 @@
                         "site-loovi": "border/radius/full",
                         "app-cliente": "border/radius/full"
                     }
+                },
+                {
+                    "name": "component/card/container/radius",
+                    "id": "VariableID:5529:67",
+                    "resolvedType": "FLOAT",
+                    "component": "Card",
+                    "binds": "CardHorizontal|CardStacked root/content/slot + Card*Item root/stateLayer/focus corner radius",
+                    "aliasByMode": {
+                        "escritorio-virtual": "border/radius/300",
+                        "site-loovi": "border/radius/300",
+                        "app-cliente": "border/radius/300"
+                    }
                 }
             ],
             "notes": [
                 "site-loovi solid Button uses success feedback fill + text/primary label/icon (not on-color).",
                 "app-cliente AppHeader titles on small|small-centered × default × specific use body/medium/regular; apply text-transform:uppercase in product UI (Figma textCase stays ORIGINAL).",
                 "app-cliente ModalHeader close-action: mobile size-mobile=32 + surface/2 + radius/full; desktop close size stays spacing/500 (40). EV|site-loovi mobile size stay 40.",
-                "Avatar backgrounds on site-loovi|app-cliente use raw rgba white @ 16% (no semantic alias yet).",
+                "Avatar backgrounds on site-loovi|app-cliente alias color/background-surface/on-brand-subtle (primitive-colors/white-16, white @ 16%).",
                 "Input field radius: EV→200; site-loovi|app-cliente→full. InputTextArea field radius: EV→200; site-loovi|app-cliente→500 (not full).",
                 "component/list-action/container/radius is shared by ListActionDropdown and List (plain|dropdown): EV→border/radius/200; site-loovi|app-cliente→border/radius/500 (not full).",
                 "Modal shell radius binds component/modal/container/radius — EV|site-loovi→border/radius/600 (24); app-cliente→border/radius/800 (32). Do not hardcode radius/600 on the Modal root.",
-                "SectionHeader action binds component/section-header/action/background + radius — EV→surface/0 + button radius/sm; site-loovi|app-cliente→surface/2 + radius/full."
+                "SectionHeader action binds component/section-header/action/background + radius — EV→surface/0 + button radius/sm; site-loovi|app-cliente→surface/2 + radius/full.",
+                "Card radius binds component/card/container/radius on CardHorizontal, CardStacked and Card*Item — all modes → border/radius/300 (12) for now; per-product value pending design. Do not hardcode border/radius/300 on card roots."
             ]
         }
     },
@@ -2795,6 +2849,11 @@
                     "$type": "color",
                     "$value": "#DAADFF",
                     "$description": "export: color-bg-surface-promo-accent | Painel decorative promo accent. Alias of primitive-colors/lavender-1. Scopes: FRAME_FILL, SHAPE_FILL."
+                },
+                "on-brand-subtle": {
+                    "$type": "color",
+                    "$value": "#FFFFFF29",
+                    "$description": "export: color-bg-surface-on-brand-subtle | subtle translucent fill on brand surfaces (#FFFFFF29). Alias of primitive-colors/white-16. Use for chips/avatars on color/background-surface/brand|brand-strong (e.g. AppHeader avatar, appearance=inverse). Scopes: FRAME_FILL, SHAPE_FILL. Not for text."
                 }
             },
             "border-feedback": {
@@ -2923,7 +2982,7 @@
                 "brand": {
                     "$type": "color",
                     "$value": "#5A78FF",
-                    "$description": "export: color-palette-brand | Alias of primitive-colors/brand-blue (#5A78FF). Distinct from text/brand (sapphire #516CE7, WCAG) and color/actions/primary (azure-wave #4C6BF8)."
+                    "$description": "export: color-palette-brand | Alias of primitive-colors/brand-blue (#5A78FF). Distinct from text/brand (sapphire #516CE7, WCAG) and color/actions/primary (sapphire #516CE7)."
                 },
                 "breeze": {
                     "$type": "color",
@@ -3107,10 +3166,10 @@
                         "$type": "color",
                         "$value": {
                             "escritorio-virtual": "#D0D9E8",
-                            "site-loovi": "rgba(255,255,255,0.16)",
-                            "app-cliente": "rgba(255,255,255,0.16)"
+                            "site-loovi": "#FFFFFF29",
+                            "app-cliente": "#FFFFFF29"
                         },
-                        "$description": "product-theme component/app-header/avatar/background — bound on hierarchy=global × appearance=inverse Avatar fill. EV→surface/3; site-loovi|app-cliente→white @ 16%."
+                        "$description": "product-theme component/app-header/avatar/background — bound on hierarchy=global × appearance=inverse Avatar fill. EV→surface/3; site-loovi|app-cliente→color/background-surface/on-brand-subtle (white @ 16%)."
                     },
                     "icon-color": {
                         "$type": "color",
@@ -3254,6 +3313,19 @@
                             "app-cliente": 9999
                         },
                         "$description": "product-theme component/section-header/action/radius — bound on trailing action Button corner radius when showAction=true. escritorio-virtual→component/button/container/radius/sm; site-loovi→border/radius/full; app-cliente→border/radius/full."
+                    }
+                }
+            },
+            "card": {
+                "container": {
+                    "radius": {
+                        "$type": "dimension",
+                        "$value": {
+                            "escritorio-virtual": 12,
+                            "site-loovi": 12,
+                            "app-cliente": 12
+                        },
+                        "$description": "product-theme component/card/container/radius — bound on CardHorizontal|CardStacked root/content/slot and Card*Item corners. All modes → border/radius/300 (12) until design sets a per-product value."
                     }
                 }
             }
@@ -3860,6 +3932,11 @@
                 "$type": "color",
                 "$value": "#04778A",
                 "$description": "color-teal700 | AA text tone for info (5.1:1 on surface/0). Figma VariableID:5425:3."
+            },
+            "white-16": {
+                "$type": "color",
+                "$value": "#FFFFFF29",
+                "$description": "export: primitive-colors-white-16 | white @ 16% alpha (#FFFFFF29); aliased by color/background-surface/on-brand-subtle"
             }
         },
         "spacing": {
@@ -5970,7 +6047,7 @@
                     "spacing/200 (body padding + body gap + slot horizontal padding)",
                     "spacing/100 (slot vertical padding)",
                     "spacing/050 (text gap)",
-                    "border/radius/300",
+                    "product-theme component/card/container/radius (→ border/radius/300 in all modes)",
                     "text/primary; text/secondary",
                     "heading/h3/regular; body/medium/regular",
                     "color/background-surface/2 (media placeholder)",
@@ -6038,7 +6115,8 @@
                     "heading/h3/regular; body/medium/regular",
                     "color/background-surface/2 (media placeholder)",
                     "mediaImage IMAGE scaleMode FILL",
-                    "inherits CardOutlinedItem | CardElevatedItem | CardFilledItem tokens"
+                    "inherits CardOutlinedItem | CardElevatedItem | CardFilledItem tokens",
+                    "product-theme component/card/container/radius (→ border/radius/300 in all modes)"
                 ],
                 "accessibility": "Accessible name from headerText/titleText; media may need alt from product; Avatar and action Buttons exposed.",
                 "composition": [
@@ -6082,7 +6160,7 @@
                 },
                 "tokenRules": [
                     "color/background-surface/1",
-                    "border/radius/300",
+                    "product-theme component/card/container/radius (→ border/radius/300 in all modes)",
                     "interactive/hover (stateLayer)",
                     "interactive/pressed (root, pressed)",
                     "interactive/selected (stateLayer, dragged)",
@@ -6132,7 +6210,7 @@
                 },
                 "tokenRules": [
                     "color/background-surface/2",
-                    "border/radius/300",
+                    "product-theme component/card/container/radius (→ border/radius/300 in all modes)",
                     "interactive/hover (stateLayer)",
                     "interactive/pressed (root, pressed)",
                     "interactive/selected (stateLayer, dragged)",
@@ -6180,7 +6258,7 @@
                 "tokenRules": [
                     "color/background-surface/0",
                     "color/border/2",
-                    "border/radius/300",
+                    "product-theme component/card/container/radius (→ border/radius/300 in all modes)",
                     "interactive/hover (stateLayer)",
                     "interactive/pressed (root, pressed state)",
                     "interactive/selected (stateLayer, dragged)",
@@ -12062,6 +12140,7 @@
             }
         },
         "recentUpdates": [
+            "Product theme: new component/card/container/radius (all modes → border/radius/300, bound on CardHorizontal, CardStacked and Card*Item in Figma); AppHeader avatar on site-loovi|app-cliente now aliases new semantic color/background-surface/on-brand-subtle (primitive-colors/white-16). Docs: color/actions/primary described as sapphire #516CE7 (governance brandSurface, palette/brand, painelHomeTokenMap). New machine-readable export packages/tokens/product-theme.resolved.json.",
             "Banner: status=info background now uses the system feedback family on both emphases (background-feedback-primary/system and background-feedback-secondary/system), as changed in Figma — React CSS, Flutter LooviBanner, tests and goldens aligned.",
             "color/border/2 re-aliased from graph (#C0C0C0) to primitive-colors/platinum (#D6D6D6, 1.42:1 on surface/0) — visible area demarcation, softer than graph and clearly apart from border/1 (#727688). Figma VariableID:45:5193.",
             "color/border/2 re-aliased from ash (#EBEBEB, 1.16:1 on surface/0) to primitive-colors/graph (#C0C0C0, 1.78:1) — area demarcation was too faint. Affects every product (dividers, outlined cards/chips, tracks, disabled field strokes); border/1 (#727688, 4.4:1) stays the interactive outline. Figma VariableID:45:5193.",

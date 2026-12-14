@@ -28,7 +28,7 @@ dependencies:
     git:
       url: https://github.com/dalissonLoovi/ds-2.0-s2
       path: packages/flutter_ds
-      ref: flutter-v0.1.5
+      ref: flutter-v0.1.6
 ```
 
 Depois: `flutter pub get`. Não é preciso declarar `loovi_tokens`; ele vem junto.
@@ -100,6 +100,7 @@ Ficam com o app:
 
 | Tag | Data | Conteúdo |
 | --- | --- | --- |
+| `flutter-v0.1.6` | 2026-12-14 | Token de tema `component/card/container/radius` (12 em todos os modos) lido pelos cards; avatar do AppHeader no site-loovi/app-cliente via semântico `color/background-surface/on-brand-subtle`. Sem mudança visual. |
 | `flutter-v0.1.5` | 2026-12-10 | Banner `status=info` com fundo da família `system` (primary e secondary), como no Figma. |
 | `flutter-v0.1.4` | 2026-11-30 | `color/border/2` = `#D6D6D6` (primitivo `platinum`): demarcação visível, mais suave que a 0.1.3. |
 | `flutter-v0.1.3` | 2026-11-25 | `color/border/2` mais visível: `#EBEBEB` → `#C0C0C0` (primitivo `graph`) — divisores, contornos de cards/chips e trilhos. |

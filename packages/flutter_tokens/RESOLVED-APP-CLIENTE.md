@@ -1,13 +1,13 @@
 # loovi_tokens — mode `app-cliente` resolvido
 
-> Gerado por `tool/generate_tokens.mjs` a partir do seed (revision `2026-11-30-border-2-platinum`). Não editar à mão.
+> Gerado por `tool/generate_tokens.mjs` a partir do seed (revision `2026-12-14-product-theme-card-avatar`). Não editar à mão.
 
 | Path | Alias (seed) | Cadeia | Valor final | Unidade | Dart |
 | --- | --- | --- | --- | --- | --- |
 | `component/app-header/inverse/background` | `color/background-surface/brand-strong` | color/background-surface/brand-strong | `0xFF516CE7` (#516CE7) | cor ARGB | `tokens.component.appHeader.inverseBackground` |
 | `component/app-header/leading-action/background` | `color/background-surface/2` | color/background-surface/2 | `0xFFE7EFFC` (#E7EFFC) | cor ARGB | `tokens.component.appHeader.leadingActionBackground` |
 | `component/app-header/leading-action/radius` | `border/radius/full` | border/radius/full | 9999 (full) | dp | `tokens.component.appHeader.leadingActionRadius` |
-| `component/app-header/avatar/background` | `rgba(255,255,255,0.16)` | literal | `0x29FFFFFF` (rgba(255,255,255,0.16)) | cor ARGB | `tokens.component.appHeader.avatarBackground` |
+| `component/app-header/avatar/background` | `color/background-surface/on-brand-subtle` | color/background-surface/on-brand-subtle | `0x29FFFFFF` (#FFFFFF29) | cor ARGB | `tokens.component.appHeader.avatarBackground` |
 | `component/app-header/avatar/icon-color` | `text/on-color` | text/on-color | `0xFFFFFFFF` (#FFFFFF) | cor ARGB | `tokens.component.appHeader.avatarIconColor` |
 | `component/app-header/title/font-size` | `body/medium/font-size` | body/medium/font-size | 14 | dp | `tokens.component.appHeader.titleFontSize` |
 | `component/app-header/title/line-height` | `body/medium/line-height` | body/medium/line-height | 20 | dp | `tokens.component.appHeader.titleLineHeight` |
@@ -27,6 +27,7 @@
 | `component/modal/container/radius` | `border/radius/800` | border/radius/800 | 32 | dp | `tokens.component.modal.containerRadius` |
 | `component/section-header/action/background` | `color/background-surface/2` | color/background-surface/2 | `0xFFE7EFFC` (#E7EFFC) | cor ARGB | `tokens.component.sectionHeader.actionBackground` |
 | `component/section-header/action/radius` | `border/radius/full` | border/radius/full | 9999 (full) | dp | `tokens.component.sectionHeader.actionRadius` |
+| `component/card/container/radius` | `border/radius/300` | border/radius/300 | 12 | dp | `tokens.component.card.containerRadius` |
 
 Tokens do product-theme ausentes em `tokens.component` do seed (só em `meta.productTheme`): 0.
 
