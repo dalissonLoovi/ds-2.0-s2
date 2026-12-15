@@ -769,9 +769,14 @@
             "Typography",
             "02. Product Theme"
         ],
-        "storybookUpdatedAt": "2026-12-15T14:15:33.594Z",
-        "storybookRevision": "2026-12-15-foundation-resolved-export",
+        "storybookUpdatedAt": "2026-12-15T14:30:28.149Z",
+        "storybookRevision": "2026-12-15-focus-docs-sync",
         "changelog": [
+            {
+                "date": "2026-12-15",
+                "type": "docs",
+                "summary": "Docs: VerificationCodeInput(Item) focus ring documented as color/elevation/focus (kebab-case); effects/effect/focus inner band color synced with Figma (#FCFCFE, was #FFFFFF in the seed) — used by Button and NavigationBarItem keyboard focus."
+            },
             {
                 "date": "2026-12-15",
                 "type": "tokens",
@@ -3170,7 +3175,7 @@
                 "focus": {
                     "$type": "color",
                     "$value": "rgba(90, 120, 255, 0.8)",
-                    "$description": "Figma color/elevation/Focus (kebab-case here). Replaces color/elevation/pressed."
+                    "$description": "Focus ring color (#5A78FFCC). Figma variable color/elevation/focus (renamed from Title Case on 2026-11-24). Replaces color/elevation/pressed."
                 }
             },
             "overlay": {
@@ -5043,7 +5048,7 @@
                             "y": 0
                         },
                         "spread": 4,
-                        "color": "rgba(255, 255, 255, 1)",
+                        "color": "rgba(252, 252, 254, 1)",
                         "visible": true
                     }
                 ]
@@ -8815,7 +8820,7 @@
             },
             "VerificationCodeInput": {
                 "nodeId": "4029:835",
-                "description": "AI-READY COMPONENT: VerificationCodeInput is the Design System 2.0 verification-code field for OTP, 2FA, and PIN entry (SMS, email, authenticator). Do not use as Input, InputPassword, InputNumber, or InputSelect. Variants: state (5). state: default | hover | focus | error | disabled. No appearance/inverse axis (intentional). Fixed length: 5 digit slots. Anatomy: labelRow (label TEXT) + codeRow with five exposed VerificationCodeInputItem instances (codeCell1…codeCell5) + supportingRow (supportingText) on state=error only. State propagation: hover/error/disabled apply the matching block state to all cells; focus keeps codeCell1–4 at default and sets codeCell5 to focus (active slot demo). Props: label (TEXT), showLabel (BOOLEAN), supportingText (TEXT), showSupportingText (BOOLEAN — targets supportingRow on error). Digit values are edited via exposed nested codeCell1…codeCell5 digit props (React: digit1…digit5). Token rule: root gap spacing/100; codeRow gap spacing/150; label body/medium/regular with text/secondary (disabled text/placeholder); supporting caption/large/regular with feedback/danger; cells inherit VerificationCodeInputItem tokens including focus ring color/elevation/Focus. Accessibility: group of single-character inputs; label associates to the group; aria-invalid + aria-describedby on error; aria-disabled when disabled; manage focus advance per slot in product code. React mapping: VerificationCodeInput(state, label, showLabel, supportingText, showSupportingText, digit1…digit5). Code Connect is not configured.",
+                "description": "AI-READY COMPONENT: VerificationCodeInput is the Design System 2.0 verification-code field for OTP, 2FA, and PIN entry (SMS, email, authenticator). Do not use as Input, InputPassword, InputNumber, or InputSelect. Variants: state (5). state: default | hover | focus | error | disabled. No appearance/inverse axis (intentional). Fixed length: 5 digit slots. Anatomy: labelRow (label TEXT) + codeRow with five exposed VerificationCodeInputItem instances (codeCell1…codeCell5) + supportingRow (supportingText) on state=error only. State propagation: hover/error/disabled apply the matching block state to all cells; focus keeps codeCell1–4 at default and sets codeCell5 to focus (active slot demo). Props: label (TEXT), showLabel (BOOLEAN), supportingText (TEXT), showSupportingText (BOOLEAN — targets supportingRow on error). Digit values are edited via exposed nested codeCell1…codeCell5 digit props (React: digit1…digit5). Token rule: root gap spacing/100; codeRow gap spacing/150; label body/medium/regular with text/secondary (disabled text/placeholder); supporting caption/large/regular with feedback/danger; cells inherit VerificationCodeInputItem tokens including focus ring color/elevation/focus. Accessibility: group of single-character inputs; label associates to the group; aria-invalid + aria-describedby on error; aria-disabled when disabled; manage focus advance per slot in product code. React mapping: VerificationCodeInput(state, label, showLabel, supportingText, showSupportingText, digit1…digit5). Code Connect is not configured.",
                 "variants": {
                     "state": [
                         "default",
@@ -8847,7 +8852,7 @@
                     "codeRow itemSpacing spacing/150",
                     "label: body/medium/regular; text/secondary (disabled text/placeholder)",
                     "supporting: caption/large/regular; text/danger",
-                    "inherits VerificationCodeInputItem tokens (incl. color/elevation/Focus ring)",
+                    "inherits VerificationCodeInputItem tokens (incl. color/elevation/focus ring)",
                     "Status text uses text/{status} (AA) — rebound from feedback/{status} on 2026-11-23."
                 ],
                 "accessibility": "Group of single-character inputs; label associates to the group; aria-invalid + aria-describedby on error; aria-disabled when disabled; product code advances focus per slot.",
@@ -8860,7 +8865,7 @@
             },
             "VerificationCodeInputItem": {
                 "nodeId": "4028:773",
-                "description": "AI-READY COMPONENT: VerificationCodeInputItem is the Design System 2.0 single-digit cell used inside VerificationCodeInput for OTP, 2FA, and PIN entry. It is not a free-text Input — compose only as a digit slot in the verification code field. Variants: state (5). state: default | hover | focus | error | disabled. No appearance/inverse axis (intentional). Anatomy: fixed 56×48 frame with centered digit TEXT. Props: digit (TEXT) — displayed character (typically 0–9; canvas default \"1\"). Visual rules: fill color/background-surface/0; default and disabled borders color/border/1; hover border color/border-feedback/primary; focus border interactive/focus plus DROP_SHADOW ring (color color/elevation/Focus, spread spacing/050, radius/offset spacing/0); error border color/border-feedback/danger; digit text/primary (disabled text/placeholder). Geometry tokens: border/radius/300, padding spacing/050 vertical and spacing/100 horizontal, stroke border/width/012. Typography: body/large/regular on digit. The parent VerificationCodeInput selects the block state per slot. Accessibility: each block maps to a single-character input or spinbutton segment; announce errors on the group; disabled slots use aria-disabled. React mapping: VerificationCodeInputItem(state, digit). Code Connect is not configured.",
+                "description": "AI-READY COMPONENT: VerificationCodeInputItem is the Design System 2.0 single-digit cell used inside VerificationCodeInput for OTP, 2FA, and PIN entry. It is not a free-text Input — compose only as a digit slot in the verification code field. Variants: state (5). state: default | hover | focus | error | disabled. No appearance/inverse axis (intentional). Anatomy: fixed 56×48 frame with centered digit TEXT. Props: digit (TEXT) — displayed character (typically 0–9; canvas default \"1\"). Visual rules: fill color/background-surface/0; default and disabled borders color/border/1; hover border color/border-feedback/primary; focus border interactive/focus plus DROP_SHADOW ring (color color/elevation/focus, spread spacing/050, radius/offset spacing/0); error border color/border-feedback/danger; digit text/primary (disabled text/placeholder). Geometry tokens: border/radius/300, padding spacing/050 vertical and spacing/100 horizontal, stroke border/width/012. Typography: body/large/regular on digit. The parent VerificationCodeInput selects the block state per slot. Accessibility: each block maps to a single-character input or spinbutton segment; announce errors on the group; disabled slots use aria-disabled. React mapping: VerificationCodeInputItem(state, digit). Code Connect is not configured.",
                 "variants": {
                     "state": [
                         "default",
@@ -8886,7 +8891,7 @@
                     "color/border/1 (default|disabled)",
                     "color/border-feedback/primary (hover)",
                     "interactive/focus (focus stroke)",
-                    "color/elevation/Focus (focus ring effect color)",
+                    "color/elevation/focus (focus ring effect color)",
                     "color/border-feedback/danger (error)",
                     "text/primary | text/placeholder (disabled digit)",
                     "border/radius/300; spacing/050|100; border/width/012; spacing/0 (ring offset/radius)",
@@ -12455,6 +12460,7 @@
             }
         },
         "recentUpdates": [
+            "Docs: VerificationCodeInput(Item) focus ring documented as color/elevation/focus (kebab-case); effects/effect/focus inner band color synced with Figma (#FCFCFE, was #FFFFFF in the seed) — used by Button and NavigationBarItem keyboard focus.",
             "New machine-readable export packages/tokens/foundation.resolved.json (versioned): every non-component token by its public S2 name — semantic colors, text, feedback, interactive, spacing, radius, border width, breakpoints, 50 typography styles, effects and primitive palette — resolved. Pairs with product-theme.resolved.json; exported by @ds/tokens.",
             "Product theme: 9 new tokens with the same value in all modes (no visual change) — field anatomy component/input/field/height (56), /border-color (→ color/border/1), /padding-horizontal (→ spacing/300) bound on Input, InputNumber, InputPassword, InputSelect, InputDatePicker and Autocomplete; SearchBar component/search-bar/container/radius (full), /height (56), /background (→ surface/0); OTP component/verification-code-input-item/container/radius (→ radius/300), /height (48), /border-color (→ border/1). Read-only documented as the default field. InputPassword docs now state the field radius token.",
             "Product theme: new component/card/container/radius (all modes → border/radius/300, bound on CardHorizontal, CardStacked and Card*Item in Figma); AppHeader avatar on site-loovi|app-cliente now aliases new semantic color/background-surface/on-brand-subtle (primitive-colors/white-16). Docs: color/actions/primary described as sapphire #516CE7 (governance brandSurface, palette/brand, painelHomeTokenMap). New machine-readable export packages/tokens/product-theme.resolved.json.",

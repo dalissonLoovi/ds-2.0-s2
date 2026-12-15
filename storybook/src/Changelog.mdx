@@ -12,7 +12,7 @@ The lists below are truncated for readability. Full history lives in `design-sys
 
 ## Recent updates
 
-_Showing 20 of 292._
+_Showing 20 of 293._
 
 - **update:** 
 - **update:** 
@@ -37,10 +37,11 @@ _Showing 20 of 292._
 
 ## History
 
-_Showing 40 of 289, grouped by date._
+_Showing 40 of 290, grouped by date._
 
 ### 2026-12-15
 
+- **docs:** Docs: VerificationCodeInput(Item) focus ring documented as color/elevation/focus (kebab-case); effects/effect/focus inner band color synced with Figma (#FCFCFE, was #FFFFFF in the seed) — used by Button and NavigationBarItem keyboard focus.
 - **tokens:** New machine-readable export packages/tokens/foundation.resolved.json (versioned): every non-component token by its public S2 name — semantic colors, text, feedback, interactive, spacing, radius, border width, breakpoints, 50 typography styles, effects and primitive palette — resolved. Pairs with product-theme.resolved.json; exported by @ds/tokens.
 - **tokens:** Product theme: 9 new tokens with the same value in all modes (no visual change) — field anatomy component/input/field/height (56), /border-color (→ color/border/1), /padding-horizontal (→ spacing/300) bound on Input, InputNumber, InputPassword, InputSelect, InputDatePicker and Autocomplete; SearchBar component/search-bar/container/radius (full), /height (56), /background (→ surface/0); OTP component/verification-code-input-item/container/radius (→ radius/300), /height (48), /border-color (→ border/1). Read-only documented as the default field. InputPassword docs now state the field radius token.
 
@@ -122,4 +123,3 @@ _Showing 40 of 289, grouped by date._
 - **storybook-input-visual-react-audit:** Input visual audit apply: FieldFrame outlined shell (floating label + cutout, h=56, content modes, error icon always, state/appearance tokens, product-theme radius vars); propagated to InputSelect/Number/Password/TextArea/DatePicker/Autocomplete; Storybook product-theme toolbar.
 - **storybook-button-visual-react-audit:** Button React visual audit apply: loading spinner-only (hide label/icons); loading state keeps intent colors (no disabled opacity); default trailingIcon chevron-right-outline; typography sizes bind body/small|medium|large medium tokens; Code Connect loading prop; stories Loading + TrailingIcon.
 - **storybook-inputnumber-payment-mark:** InputNumber: showPaymentMethodMark boolean + paymentMethodMarkBlock (InputNumberTrailingPaymentMark INSTANCE_SWAP → payment-method/*) for credit-card BIN feedback on trailing side; mutually exclusive with showSelectCountry; sparse credit-card demos.
-- **storybook-payment-method-marks-audit-apply:** Payment Method Marks audit apply: fixed 11 logo variant prop errors; showBackground=true = brand-colored badge (not white tile); layer hygiene; ListItem leading=payment-mark + ListItemLeadingPaymentMark INSTANCE_SWAP; figmaNodeUrl slug fix.
