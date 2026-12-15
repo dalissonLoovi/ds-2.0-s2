@@ -769,9 +769,14 @@
             "Typography",
             "02. Product Theme"
         ],
-        "storybookUpdatedAt": "2026-12-15T13:48:51.354Z",
-        "storybookRevision": "2026-12-15-product-theme-field-search-otp",
+        "storybookUpdatedAt": "2026-12-15T14:15:33.594Z",
+        "storybookRevision": "2026-12-15-foundation-resolved-export",
         "changelog": [
+            {
+                "date": "2026-12-15",
+                "type": "tokens",
+                "summary": "New machine-readable export packages/tokens/foundation.resolved.json (versioned): every non-component token by its public S2 name — semantic colors, text, feedback, interactive, spacing, radius, border width, breakpoints, 50 typography styles, effects and primitive palette — resolved. Pairs with product-theme.resolved.json; exported by @ds/tokens."
+            },
             {
                 "date": "2026-12-15",
                 "type": "tokens",
@@ -12450,6 +12455,7 @@
             }
         },
         "recentUpdates": [
+            "New machine-readable export packages/tokens/foundation.resolved.json (versioned): every non-component token by its public S2 name — semantic colors, text, feedback, interactive, spacing, radius, border width, breakpoints, 50 typography styles, effects and primitive palette — resolved. Pairs with product-theme.resolved.json; exported by @ds/tokens.",
             "Product theme: 9 new tokens with the same value in all modes (no visual change) — field anatomy component/input/field/height (56), /border-color (→ color/border/1), /padding-horizontal (→ spacing/300) bound on Input, InputNumber, InputPassword, InputSelect, InputDatePicker and Autocomplete; SearchBar component/search-bar/container/radius (full), /height (56), /background (→ surface/0); OTP component/verification-code-input-item/container/radius (→ radius/300), /height (48), /border-color (→ border/1). Read-only documented as the default field. InputPassword docs now state the field radius token.",
             "Product theme: new component/card/container/radius (all modes → border/radius/300, bound on CardHorizontal, CardStacked and Card*Item in Figma); AppHeader avatar on site-loovi|app-cliente now aliases new semantic color/background-surface/on-brand-subtle (primitive-colors/white-16). Docs: color/actions/primary described as sapphire #516CE7 (governance brandSurface, palette/brand, painelHomeTokenMap). New machine-readable export packages/tokens/product-theme.resolved.json.",
             "Banner: status=info background now uses the system feedback family on both emphases (background-feedback-primary/system and background-feedback-secondary/system), as changed in Figma — React CSS, Flutter LooviBanner, tests and goldens aligned.",

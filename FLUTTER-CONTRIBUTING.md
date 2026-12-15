@@ -16,7 +16,7 @@ Instalação: SDK oficial (zip) + `flutter config --no-analytics`.
 
 ```text
 packages/flutter_tokens/     # loovi_tokens — GERADO do seed (ThemeExtension + Poppins TTF)
-  tool/generate_tokens.mjs   #   seed → lib/src/generated/loovi_tokens.g.dart + RESOLVED-APP-CLIENTE.md + ../tokens/product-theme.resolved.json
+  tool/generate_tokens.mjs   #   seed → lib/src/generated/loovi_tokens.g.dart + RESOLVED-APP-CLIENTE.md + ../tokens/product-theme.resolved.json + ../tokens/foundation.resolved.json
 packages/flutter_ds/         # loovi_ds — widgets (pintura do mode app-cliente)
   tool/extract_icons.mjs     #   exports SVG dos aliases Hugeicons → assets/icons/app-cliente
   tool/generate_catalog.mjs  #   seed → LooviSeedCatalog (nodeId, descrição) + FLUTTER-INVENTORY.md
@@ -35,6 +35,8 @@ npm run flutter:catalog    # seed → LooviSeedCatalog + FLUTTER-INVENTORY.md
 Por que o gerador lê o **seed** e não `packages/tokens/dist/tokens.json`: o `tokens.json` é lista plana, sem modes e sem `component/*`. As variáveis do `product-theme` (33 hoje) existem só em `meta.productTheme.tokens[].aliasByMode`. O gerador resolve cada alias até o primitivo **no mesmo mode** (inclusive alias → outro token de componente) e confere com `tokens.component` quando existe: divergência no `app-cliente` trava; nos outros modes o alias ganha e vira aviso.
 
 O mesmo gerador grava `packages/tokens/product-theme.resolved.json`: todos os tokens de tema, nos três modos, com alias, cadeia e valor final (cor em hex e ARGB, medidas em px/dp, `full` = 9999). É versionado (não fica em `dist/`) e serve de contrato para DS de produto que mantém a própria API de componentes e só precisa gerar seus presets de tema a partir do S2.
+
+Par dele: `packages/tokens/foundation.resolved.json`, com todos os tokens que não são de componente (cores semânticas, texto, feedback, interactive, spacing, radius, largura de borda, breakpoints, os 50 estilos de tipografia, efeitos e a paleta primitiva), indexados pelo nome público do S2 (ex.: `interactive/focus`, `typography/body/large/regular`) e já resolvidos. Um DS de produto mapeia os papéis dos seus componentes para esses nomes, sem ler o formato interno do seed.
 
 Ícones: o slot é `LooviIcon(LooviIcons.xxx)` com nome do contrato (`*-outline` / `*-filled`). Para adicionar um ícone: exportar o componente de alias (Figma `4LsFOmHu3B25vXsDPjklWs`, seção `7003:12884`) em SVG 24×24 com o nome DS, registrar o node em `tool/icon_alias_nodes.json` e rodar `node packages/flutter_ds/tool/extract_icons.mjs <pasta>`. O nome nativo Hugeicons nunca entra no código.
 
