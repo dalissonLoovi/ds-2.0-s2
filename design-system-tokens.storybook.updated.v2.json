@@ -769,9 +769,14 @@
             "Typography",
             "02. Product Theme"
         ],
-        "storybookUpdatedAt": "2026-12-15T14:30:28.149Z",
-        "storybookRevision": "2026-12-15-focus-docs-sync",
+        "storybookUpdatedAt": "2026-12-15T20:07:31.123Z",
+        "storybookRevision": "2026-12-15-figma-contradictions",
         "changelog": [
+            {
+                "date": "2026-12-15",
+                "type": "docs",
+                "summary": "Docs + Figma: seed contradictions closed against Figma — Button outline/text success|danger label = text/{status}; CardElevatedItem resting and hover = effects/elevation/1 (was color/elevation/2 · /6), dragged elevation/2; ListItem contentRow padding 8 (1-/2-line) and 12 (3-line), trailingSlot gap bound to spacing/100 (was raw 10), divider instance back to 1px (was 2); Input icons text/primary on every state; InputPassword radius = component/input/field/radius; AppHeader profileMenu has no border; LoadingSpinner Flutter indicator uses color/actions/primary (same value)."
+            },
             {
                 "date": "2026-12-15",
                 "type": "docs",
@@ -6465,7 +6470,7 @@
                     "noInverse": "No appearance/inverse (intentional)",
                     "naming": "Renamed from Material .Building Blocks/Card states/*",
                     "noOutline": "No outline stroke — elevated surface uses shadow for separation",
-                    "elevation": "resting effect style elevation/1 (color/elevation/6); hover color/elevation/6; dragged color/elevation/5",
+                    "elevation": "enabled/hover/focus/pressed = effect style elevation/1 (color/elevation/6, y8 b8) — hover keeps the resting shadow (no extra elevation); dragged = effect style elevation/2",
                     "surface": "color/background-surface/1",
                     "pressed": "pressed = absolute stateOverlay with interactive/pressed in LINEAR_BURN (Plus Darker), like CardOutlinedItem; dragged = effect style elevation/2 — 2026-11-24.",
                     "resting": "resting shadow = effect style elevation/1 (color/elevation/6, y8 b8) — seed said color/elevation/2 until 2026-11-24."
@@ -6477,8 +6482,8 @@
                     "interactive/pressed (root, pressed)",
                     "interactive/selected (stateLayer, dragged)",
                     "color/actions/primary (focusIndicator)",
-                    "color/elevation/2 (resting)",
-                    "color/elevation/6 (hover)",
+                    "effects/elevation/1 (color/elevation/6, y8 b8) on enabled, hover, focus and pressed — same shadow at rest and on hover",
+                    "effects/elevation/2 on dragged",
                     "color/elevation/5 (dragged)",
                     "spacing/100 (stateLayer padding/gap)"
                 ],
@@ -7126,7 +7131,7 @@
                 ],
                 "accessibility": "Buttons must support keyboard activation, visible focus and disabled semantics. Loading actions should prevent duplicate activation and expose busy state in implementation.",
                 "feedbackTokens": {
-                    "content": "feedback/{success|danger} for intent labels",
+                    "content": "text/{success|danger} for intent labels (outline/text) — matches Figma; feedback/{status} only for icons next to a label",
                     "bgSecondary": "color/background-feedback-secondary/success for subtle success emphasis",
                     "border": "color/border-feedback/{success|danger} for outline intents",
                     "interactiveSurface": "interactive/error-surface | interactive/success-surface for validation contexts"
@@ -7278,7 +7283,7 @@
                     "all layouts: spacing/200 horiz pad; global: spacing/050 vert + spacing/200 horiz; spacing/150 leadingCluster gap",
                     "small|small-centered (specific|super-app): spacing/100 vert + spacing/200 horiz; spacing/0 gap",
                     "medium|large: spacing/200 horiz + spacing/150 paddingBottom (paddingTop 0) + spacing/100 root gap; headerControls spacing/0 gap SPACE_BETWEEN",
-                    "color/border/2 for profileMenu stroke",
+                    "profileMenu has no stroke (no border) — matches Figma and Flutter",
                     "DS Icons — Escritório Virtual icons: menu-2-outline, bell-outline, arrow-left-outline, search-outline, plus-outline, user-outline ({icon}-path)",
                     "text/primary (global trailing icon stroke on default); text/on-color (on inverse)",
                     "text/on-color for TextHeader title on appearance=inverse",
@@ -8463,7 +8468,7 @@
             },
             "Input": {
                 "nodeId": "3873:334",
-                "description": "AI-READY COMPONENT: Input is the Design System 2.0 single-line outlined text field. Visual identity: outlined container (height 56, corner radius via product-theme component/input/field/radius), floating label cutout on the border for content=value|placeholder, and resting in-field label for content=label — remapped from Material Text field anatomy to local S2 tokens. Variants: state=default|hover|focus|error|disabled; content=value|placeholder|label; leadingIcon=true|false; trailingIcon=true|false; appearance=default|inverse (120 variants). appearance=default: field fill color/background-surface/0; default border color/border/1; label text/secondary (focus text/brand); placeholder text/placeholder; value text/primary; leading/trailing icon strokes text/secondary (focus text/brand, disabled text/placeholder, error feedback/danger). appearance=inverse (for inverse/dark surfaces): field fill transparent; floatingLabel cutout color/background-surface/inverse-3; default/disabled border color/border/2; label text/on-color (focus text/brand); placeholder and non-error supporting text/on-color-disabled; value text/on-color; on state=disabled all field texts (value/label/placeholder/resting/supporting) use text/placeholder-inverse; leadingIcon and trailingIcon strokes text/on-color (focus text/brand, disabled text/on-color-disabled, error feedback/danger). Feedback colors are unchanged on both appearances — hover color/border-feedback/primary, focus interactive/focus, error color/border-feedback/danger + feedback/danger on label/supporting/trailingIconError. Error a11y: state=error always shows trailingIconError (alert-circle-outline) regardless of trailingIcon. Props: label, value, placeholder, supportingText, showSupportingText, leading, trailing. Do not use as Textarea, InputPassword, InputNumber, InputSelect, SearchBar or Autocomplete. Prefer explicit labels. Accessibility: associate label; aria-invalid on error; aria-describedby for supporting/error; aria-disabled when disabled; visible focus via interactive/focus. Token rule: local S2 kebab-case + product-theme component/input/field/radius (EV→border/radius/200; site-loovi|app-cliente→border/radius/full). React mapping: Input(state, content, leadingIcon, trailingIcon, appearance, label, value, placeholder, supportingText, showSupportingText, leading?, trailing?). Code Connect is not configured.",
+                "description": "AI-READY COMPONENT: Input is the Design System 2.0 single-line outlined text field. Visual identity: outlined container (height 56, corner radius via product-theme component/input/field/radius), floating label cutout on the border for content=value|placeholder, and resting in-field label for content=label — remapped from Material Text field anatomy to local S2 tokens. Variants: state=default|hover|focus|error|disabled; content=value|placeholder|label; leadingIcon=true|false; trailingIcon=true|false; appearance=default|inverse (120 variants). appearance=default: field fill color/background-surface/0; default border color/border/1; label text/secondary (focus text/brand); placeholder text/placeholder; value text/primary; leading/trailing icon strokes text/primary on every state (default, hover, focus, disabled — as drawn in Figma); state=error shows trailingIconError in feedback/danger. appearance=inverse (for inverse/dark surfaces): field fill transparent; floatingLabel cutout color/background-surface/inverse-3; default/disabled border color/border/2; label text/on-color (focus text/brand); placeholder and non-error supporting text/on-color-disabled; value text/on-color; on state=disabled all field texts (value/label/placeholder/resting/supporting) use text/placeholder-inverse; leadingIcon and trailingIcon strokes text/on-color (focus text/brand, disabled text/on-color-disabled, error feedback/danger). Feedback colors are unchanged on both appearances — hover color/border-feedback/primary, focus interactive/focus, error color/border-feedback/danger + feedback/danger on label/supporting/trailingIconError. Error a11y: state=error always shows trailingIconError (alert-circle-outline) regardless of trailingIcon. Props: label, value, placeholder, supportingText, showSupportingText, leading, trailing. Do not use as Textarea, InputPassword, InputNumber, InputSelect, SearchBar or Autocomplete. Prefer explicit labels. Accessibility: associate label; aria-invalid on error; aria-describedby for supporting/error; aria-disabled when disabled; visible focus via interactive/focus. Token rule: local S2 kebab-case + product-theme component/input/field/radius (EV→border/radius/200; site-loovi|app-cliente→border/radius/full). React mapping: Input(state, content, leadingIcon, trailingIcon, appearance, label, value, placeholder, supportingText, showSupportingText, leading?, trailing?). Code Connect is not configured.",
                 "variants": {
                     "state": [
                         "default",
@@ -8747,7 +8752,7 @@
             },
             "InputPassword": {
                 "nodeId": "3950:1701",
-                "description": "AI-READY COMPONENT: InputPassword is the Design System 2.0 outlined password field — same visual identity as Input (height 56, border/radius/200, floating label for content=value|placeholder, resting label for content=label). Variants: state=default|hover|focus|error|disabled; content=value|placeholder|label; leadingIcon=true|false; visibility=hidden|visible; appearance=default|inverse (120 variants). appearance=default uses the standard Input surface tokens (field fill color/background-surface/0, default border color/border/1, label text/secondary, placeholder text/placeholder, value text/primary). appearance=inverse is for inverse/dark surfaces: field fill transparent; floatingLabel cutout color/background-surface/inverse-3 (all inverse states including focus); default/disabled border color/border/2; label (labelText/restingLabel) text/on-color (focus text/brand); placeholder text/on-color-disabled; value text/on-color; on state=disabled all field texts use text/placeholder-inverse. Feedback colors are unchanged on both appearances — hover color/border-feedback/primary, focus interactive/focus, error color/border-feedback/danger + feedback/danger on label/supporting. visibilityAction is always present: local Button variant=text size=sm intent=primary icon-only (showLabel=false). Use eye-closed-outline when visibility=hidden and eye-outline when visibility=visible. When visibility=hidden and content=value, mask the value glyphs (••••••••). Nested Button stays at state=default while the field owns hover/focus/error strokes; when InputPassword state=disabled, visibilityAction uses Button disabled=true. state=error always shows trailingIconError (alert-circle-outline) beside visibilityAction. Props: label (default Senha), value, placeholder (default Digite sua senha), supportingText, showSupportingText, leading (INSTANCE_SWAP preferred lock/password/key). Do not use as Input, InputNumber, InputSelect, SearchBar or Autocomplete. Accessibility: password field with labeled show/hide control; aria-invalid on error; aria-describedby for supporting/error; aria-disabled when disabled. Token rule: local S2 kebab-case only. React mapping: InputPassword(state, content, leadingIcon, visibility, appearance, label, value, placeholder, supportingText, showSupportingText, leading?, onVisibilityChange). Code Connect is not configured.",
+                "description": "AI-READY COMPONENT: InputPassword is the Design System 2.0 outlined password field — same visual identity as Input (height 56, corner radius via product-theme component/input/field/radius (visibility action uses component/button/container/radius/sm), floating label for content=value|placeholder, resting label for content=label). Variants: state=default|hover|focus|error|disabled; content=value|placeholder|label; leadingIcon=true|false; visibility=hidden|visible; appearance=default|inverse (120 variants). appearance=default uses the standard Input surface tokens (field fill color/background-surface/0, default border color/border/1, label text/secondary, placeholder text/placeholder, value text/primary). appearance=inverse is for inverse/dark surfaces: field fill transparent; floatingLabel cutout color/background-surface/inverse-3 (all inverse states including focus); default/disabled border color/border/2; label (labelText/restingLabel) text/on-color (focus text/brand); placeholder text/on-color-disabled; value text/on-color; on state=disabled all field texts use text/placeholder-inverse. Feedback colors are unchanged on both appearances — hover color/border-feedback/primary, focus interactive/focus, error color/border-feedback/danger + feedback/danger on label/supporting. visibilityAction is always present: local Button variant=text size=sm intent=primary icon-only (showLabel=false). Use eye-closed-outline when visibility=hidden and eye-outline when visibility=visible. When visibility=hidden and content=value, mask the value glyphs (••••••••). Nested Button stays at state=default while the field owns hover/focus/error strokes; when InputPassword state=disabled, visibilityAction uses Button disabled=true. state=error always shows trailingIconError (alert-circle-outline) beside visibilityAction. Props: label (default Senha), value, placeholder (default Digite sua senha), supportingText, showSupportingText, leading (INSTANCE_SWAP preferred lock/password/key). Do not use as Input, InputNumber, InputSelect, SearchBar or Autocomplete. Accessibility: password field with labeled show/hide control; aria-invalid on error; aria-describedby for supporting/error; aria-disabled when disabled. Token rule: local S2 kebab-case only. React mapping: InputPassword(state, content, leadingIcon, visibility, appearance, label, value, placeholder, supportingText, showSupportingText, leading?, onVisibilityChange). Code Connect is not configured.",
                 "variants": {
                     "state": [
                         "default",
@@ -9764,13 +9769,15 @@
                     "controlOnlySelection": "Nested Checkbox/RadioButton: showLabel=false, showDescription=false, showContent=false (~20×20)",
                     "switchSizeMd": "Nested Switch uses size=md",
                     "iconDefaults": "leading=icon → user-outline; trailing=icon → chevron-right-outline",
-                    "contentRowLayout": "contentRow padding 12/16, gap 16, counterAxisAlignItems CENTER",
+                    "contentRowLayout": "contentRow padding vertical spacing/100 (8) on condition=1-line|2-line and spacing/150 (12) on 3-line; horizontal spacing/200 (16); gap spacing/200 (16); counterAxisAlignItems CENTER",
                     "defaults": "condition=3-line, leading=none, trailing=none, showOverline=false, showSupportingText=true",
                     "paymentMarkLeading": "leading=payment-mark → ListItemLeadingPaymentMark with paymentMethodMark INSTANCE_SWAP (payment-method/* only)",
                     "illustrationSlots": "leading=illustration / trailing=illustration → 56×56 slot with leadingIllustration / trailingIllustration INSTANCE_SWAP fed by page Ilustrações e animações (any illustration/*). Default base = vehicle-icon/sedan to ease swap. Prefer compact ~52 assets for list density; larger assets scale into the slot. Distinct from ListItemImageThumbnail (photo) and DS Icons. Building blocks ListItemLeadingIllustration / ListItemTrailingIllustration remain available as masters.",
                     "illustrationCoverage": "Minimum published matrix: for each condition=1-line|2-line|3-line → (leading=illustration × trailing=none|icon|illustration) and (leading=none × trailing=illustration). Not a full combinatorial expansion.",
                     "illustrationSparse": "Do not expand full 720-cell matrix; keep illustration coverage at the minimum condition×trailing subset above",
-                    "illustrationLibrary": "Do not lock the slot to vehicle-icon only — designers may swap any published illustration/* from the illustrations & animations library."
+                    "illustrationLibrary": "Do not lock the slot to vehicle-icon only — designers may swap any published illustration/* from the illustrations & animations library.",
+                    "trailingSlotLayout": "trailingSlot gap spacing/100 (8) between trailingSupportingText and the trailing control (was an unbound 10 in Figma until 2026-12-15)",
+                    "dividerLayout": "divider = DividerHorizontal variant=full-width instance at its native 1px height (was stretched to 2 in Figma until 2026-12-15)"
                 },
                 "tokenRules": [
                     "text/primary | secondary",
@@ -12460,6 +12467,7 @@
             }
         },
         "recentUpdates": [
+            "Docs + Figma: seed contradictions closed against Figma — Button outline/text success|danger label = text/{status}; CardElevatedItem resting and hover = effects/elevation/1 (was color/elevation/2 · /6), dragged elevation/2; ListItem contentRow padding 8 (1-/2-line) and 12 (3-line), trailingSlot gap bound to spacing/100 (was raw 10), divider instance back to 1px (was 2); Input icons text/primary on every state; InputPassword radius = component/input/field/radius; AppHeader profileMenu has no border; LoadingSpinner Flutter indicator uses color/actions/primary (same value).",
             "Docs: VerificationCodeInput(Item) focus ring documented as color/elevation/focus (kebab-case); effects/effect/focus inner band color synced with Figma (#FCFCFE, was #FFFFFF in the seed) — used by Button and NavigationBarItem keyboard focus.",
             "New machine-readable export packages/tokens/foundation.resolved.json (versioned): every non-component token by its public S2 name — semantic colors, text, feedback, interactive, spacing, radius, border width, breakpoints, 50 typography styles, effects and primitive palette — resolved. Pairs with product-theme.resolved.json; exported by @ds/tokens.",
             "Product theme: 9 new tokens with the same value in all modes (no visual change) — field anatomy component/input/field/height (56), /border-color (→ color/border/1), /padding-horizontal (→ spacing/300) bound on Input, InputNumber, InputPassword, InputSelect, InputDatePicker and Autocomplete; SearchBar component/search-bar/container/radius (full), /height (56), /background (→ surface/0); OTP component/verification-code-input-item/container/radius (→ radius/300), /height (48), /border-color (→ border/1). Read-only documented as the default field. InputPassword docs now state the field radius token.",

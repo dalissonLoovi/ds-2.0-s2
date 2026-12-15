@@ -113,7 +113,7 @@ class _LooviLoadingSpinnerState extends State<LooviLoadingSpinner> with SingleTi
     final t = LooviTokens.of(context);
     final box = widget.dimension ?? LooviLoadingSpinner.boxFor(t, widget.size);
     final stroke = box * LooviLoadingSpinner.strokeFactorFor(widget.size);
-    final indicator = widget.indicatorColor ?? t.color.borderFeedbackPrimary;
+    final indicator = widget.indicatorColor ?? t.color.actionsPrimary;
     final spinner = SizedBox.square(
       dimension: box,
       child: Stack(
