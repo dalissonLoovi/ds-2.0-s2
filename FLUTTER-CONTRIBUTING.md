@@ -32,7 +32,7 @@ npm run flutter:tokens     # seed → loovi_tokens (falha se um alias do app-cli
 npm run flutter:catalog    # seed → LooviSeedCatalog + FLUTTER-INVENTORY.md
 ```
 
-Por que o gerador lê o **seed** e não `packages/tokens/dist/tokens.json`: o `tokens.json` é lista plana, sem modes e sem `component/*`. As variáveis do `product-theme` (24 hoje) existem só em `meta.productTheme.tokens[].aliasByMode`. O gerador resolve cada alias até o primitivo **no mesmo mode** (inclusive alias → outro token de componente) e confere com `tokens.component` quando existe: divergência no `app-cliente` trava; nos outros modes o alias ganha e vira aviso.
+Por que o gerador lê o **seed** e não `packages/tokens/dist/tokens.json`: o `tokens.json` é lista plana, sem modes e sem `component/*`. As variáveis do `product-theme` (33 hoje) existem só em `meta.productTheme.tokens[].aliasByMode`. O gerador resolve cada alias até o primitivo **no mesmo mode** (inclusive alias → outro token de componente) e confere com `tokens.component` quando existe: divergência no `app-cliente` trava; nos outros modes o alias ganha e vira aviso.
 
 O mesmo gerador grava `packages/tokens/product-theme.resolved.json`: todos os tokens de tema, nos três modos, com alias, cadeia e valor final (cor em hex e ARGB, medidas em px/dp, `full` = 9999). É versionado (não fica em `dist/`) e serve de contrato para DS de produto que mantém a própria API de componentes e só precisa gerar seus presets de tema a partir do S2.
 
@@ -68,7 +68,7 @@ dependencies:
     git:
       url: https://github.com/dalissonLoovi/ds-2.0-s2
       path: packages/flutter_ds
-      ref: flutter-v0.1.6   # tag de versão; não usar main em produção
+      ref: flutter-v0.1.7   # tag de versão; não usar main em produção
 ```
 
 ```dart

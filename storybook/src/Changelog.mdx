@@ -12,7 +12,7 @@ The lists below are truncated for readability. Full history lives in `design-sys
 
 ## Recent updates
 
-_Showing 20 of 290._
+_Showing 20 of 291._
 
 - **update:** 
 - **update:** 
@@ -33,11 +33,15 @@ _Showing 20 of 290._
 - **update:** 
 - **update:** 
 - **update:** 
-- **chipclickable-brand-soft-prop-refs:** ChipClickable brand + soft: rebind showLeadingIcon, showAvatar, showDeleteAction, leadingIcon, label to match other intents.
+- **update:** 
 
 ## History
 
-_Showing 40 of 287, grouped by date._
+_Showing 40 of 288, grouped by date._
+
+### 2026-12-15
+
+- **tokens:** Product theme: 9 new tokens with the same value in all modes (no visual change) — field anatomy component/input/field/height (56), /border-color (→ color/border/1), /padding-horizontal (→ spacing/300) bound on Input, InputNumber, InputPassword, InputSelect, InputDatePicker and Autocomplete; SearchBar component/search-bar/container/radius (full), /height (56), /background (→ surface/0); OTP component/verification-code-input-item/container/radius (→ radius/300), /height (48), /border-color (→ border/1). Read-only documented as the default field. InputPassword docs now state the field radius token.
 
 ### 2026-12-14
 
@@ -119,7 +123,3 @@ _Showing 40 of 287, grouped by date._
 - **storybook-inputnumber-payment-mark:** InputNumber: showPaymentMethodMark boolean + paymentMethodMarkBlock (InputNumberTrailingPaymentMark INSTANCE_SWAP → payment-method/*) for credit-card BIN feedback on trailing side; mutually exclusive with showSelectCountry; sparse credit-card demos.
 - **storybook-payment-method-marks-audit-apply:** Payment Method Marks audit apply: fixed 11 logo variant prop errors; showBackground=true = brand-colored badge (not white tile); layer hygiene; ListItem leading=payment-mark + ListItemLeadingPaymentMark INSTANCE_SWAP; figmaNodeUrl slug fix.
 - **storybook-payment-method-marks:** Payment Method Marks: [DS] library documented (payment-method/\{brand\}, type|showBackground, h=40px); 25 BR/card marks catalogued; governance + Foundations seed; PaymentMethodMark component entry (Figma-only).
-
-### 2026-08-20
-
-- **storybook-brandlogo-audit-apply:** BrandLogo audit apply: rename logo→BrandLogo; Tipo→type (Style→extended); With TM→showTrademark (true|false); AI-READY EN; layer hygiene; brand/logo frame; seed docs synced. Sparse: app×showTrademark=true unpublished.

@@ -68,7 +68,7 @@ class LooviInputFieldColors {
     } else if (isFocus) {
       border = t.interactive.focus;
     } else {
-      border = inverse ? t.color.border2 : t.color.border1;
+      border = inverse ? t.color.border2 : t.component.input.fieldBorderColor;
     }
 
     final Color label;
@@ -423,8 +423,8 @@ class _LooviInputState extends State<LooviInput> {
     ];
 
     final endPadding = (trailingTappable && widget.trailingAction == null)
-        ? (t.spacing.s300 - tapInset).clamp(0.0, t.spacing.s300)
-        : t.spacing.s300;
+        ? (t.component.input.fieldPaddingHorizontal - tapInset).clamp(0.0, t.component.input.fieldPaddingHorizontal)
+        : t.component.input.fieldPaddingHorizontal;
 
     final field = GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -436,10 +436,10 @@ class _LooviInputState extends State<LooviInput> {
           borderRadius: BorderRadius.circular(t.component.input.fieldRadius),
         ),
         child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: t.spacing.s700, minWidth: double.infinity),
+          constraints: BoxConstraints(minHeight: t.component.input.fieldHeight, minWidth: double.infinity),
           child: Padding(
             padding: EdgeInsetsDirectional.only(
-              start: t.spacing.s300,
+              start: t.component.input.fieldPaddingHorizontal,
               end: endPadding.toDouble(),
               top: t.spacing.s050,
               bottom: t.spacing.s050,
@@ -452,7 +452,7 @@ class _LooviInputState extends State<LooviInput> {
 
     // Floating label sits on the content column (after leadingIcon + gap),
     // padded by spacing/050 on the cutout (Figma floatingLabel left -4).
-    final labelStart = t.spacing.s300 + (widget.leadingIcon ? iconSize + gap : 0) - t.spacing.s050;
+    final labelStart = t.component.input.fieldPaddingHorizontal + (widget.leadingIcon ? iconSize + gap : 0) - t.spacing.s050;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -466,7 +466,7 @@ class _LooviInputState extends State<LooviInput> {
               PositionedDirectional(
                 top: c.borderWidth / 2,
                 start: labelStart,
-                end: t.spacing.s300,
+                end: t.component.input.fieldPaddingHorizontal,
                 child: LooviInputFloatingLabel(text: widget.label, style: labelStyle, cutout: c.cutout),
               ),
           ],

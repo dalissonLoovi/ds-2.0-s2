@@ -7,7 +7,7 @@
         "figmaUrl": "https://www.figma.com/design/mHm12Zu9tgNmaSYnooihE5/-DS--2.0---S2?node-id=3104-2940",
         "exportedAt": "2026-07-21T12:00:00-03:00",
         "revision": "2026-07-21-painel-home-tokens",
-        "variableCount": 306,
+        "variableCount": 315,
         "textStyleCount": 50,
         "effectStyleCount": 9,
         "painelHomeTokenMap": {
@@ -32,6 +32,60 @@
             "cardRadius": "border/radius/400"
         },
         "newVariables": [
+            {
+                "name": "component/input/field/height",
+                "id": "VariableID:5533:2",
+                "resolvedType": "FLOAT",
+                "note": "product-theme; all modes → 56"
+            },
+            {
+                "name": "component/input/field/border-color",
+                "id": "VariableID:5533:3",
+                "resolvedType": "COLOR",
+                "note": "product-theme; all modes → color/border/1"
+            },
+            {
+                "name": "component/input/field/padding-horizontal",
+                "id": "VariableID:5533:4",
+                "resolvedType": "FLOAT",
+                "note": "product-theme; all modes → spacing/300"
+            },
+            {
+                "name": "component/search-bar/container/radius",
+                "id": "VariableID:5533:5",
+                "resolvedType": "FLOAT",
+                "note": "product-theme; all modes → border/radius/full"
+            },
+            {
+                "name": "component/search-bar/container/height",
+                "id": "VariableID:5533:6",
+                "resolvedType": "FLOAT",
+                "note": "product-theme; all modes → 56"
+            },
+            {
+                "name": "component/search-bar/container/background",
+                "id": "VariableID:5533:7",
+                "resolvedType": "COLOR",
+                "note": "product-theme; all modes → color/background-surface/0"
+            },
+            {
+                "name": "component/verification-code-input-item/container/radius",
+                "id": "VariableID:5533:8",
+                "resolvedType": "FLOAT",
+                "note": "product-theme; all modes → border/radius/300"
+            },
+            {
+                "name": "component/verification-code-input-item/container/height",
+                "id": "VariableID:5533:9",
+                "resolvedType": "FLOAT",
+                "note": "product-theme; all modes → 48"
+            },
+            {
+                "name": "component/verification-code-input-item/container/border-color",
+                "id": "VariableID:5533:10",
+                "resolvedType": "COLOR",
+                "note": "product-theme; all modes → color/border/1"
+            },
             {
                 "name": "primitive-colors/white-16",
                 "id": "VariableID:5529:65",
@@ -715,9 +769,14 @@
             "Typography",
             "02. Product Theme"
         ],
-        "storybookUpdatedAt": "2026-12-14T18:25:49.899Z",
-        "storybookRevision": "2026-12-14-product-theme-card-avatar",
+        "storybookUpdatedAt": "2026-12-15T13:48:51.354Z",
+        "storybookRevision": "2026-12-15-product-theme-field-search-otp",
         "changelog": [
+            {
+                "date": "2026-12-15",
+                "type": "tokens",
+                "summary": "Product theme: 9 new tokens with the same value in all modes (no visual change) — field anatomy component/input/field/height (56), /border-color (→ color/border/1), /padding-horizontal (→ spacing/300) bound on Input, InputNumber, InputPassword, InputSelect, InputDatePicker and Autocomplete; SearchBar component/search-bar/container/radius (full), /height (56), /background (→ surface/0); OTP component/verification-code-input-item/container/radius (→ radius/300), /height (48), /border-color (→ border/1). Read-only documented as the default field. InputPassword docs now state the field radius token."
+            },
             {
                 "date": "2026-12-14",
                 "type": "tokens",
@@ -2160,7 +2219,7 @@
                 "app-cliente"
             ],
             "summary": "Multi-product theming for S2. One published component master stays mode-aware via product-theme aliases — switch escritorio-virtual | site-loovi | app-cliente to preview. Do not fork components per product; do not hardcode product fills/radii on themed slots.",
-            "variableCount": 24,
+            "variableCount": 33,
             "byComponent": {
                 "AppHeader": [
                     "component/app-header/inverse/background",
@@ -2186,7 +2245,10 @@
                     "component/modal-header/close-action/size-mobile"
                 ],
                 "Input": [
-                    "component/input/field/radius"
+                    "component/input/field/radius",
+                    "component/input/field/height",
+                    "component/input/field/border-color",
+                    "component/input/field/padding-horizontal"
                 ],
                 "InputTextArea": [
                     "component/input-textarea/field/radius"
@@ -2221,6 +2283,46 @@
                 ],
                 "CardOutlinedItem": [
                     "component/card/container/radius"
+                ],
+                "SearchBar": [
+                    "component/search-bar/container/radius",
+                    "component/search-bar/container/height",
+                    "component/search-bar/container/background"
+                ],
+                "VerificationCodeInputItem": [
+                    "component/verification-code-input-item/container/radius",
+                    "component/verification-code-input-item/container/height",
+                    "component/verification-code-input-item/container/border-color"
+                ],
+                "InputNumber": [
+                    "component/input/field/radius",
+                    "component/input/field/height",
+                    "component/input/field/border-color",
+                    "component/input/field/padding-horizontal"
+                ],
+                "InputPassword": [
+                    "component/input/field/radius",
+                    "component/input/field/height",
+                    "component/input/field/border-color",
+                    "component/input/field/padding-horizontal"
+                ],
+                "InputSelect": [
+                    "component/input/field/radius",
+                    "component/input/field/height",
+                    "component/input/field/border-color",
+                    "component/input/field/padding-horizontal"
+                ],
+                "InputDatePicker": [
+                    "component/input/field/radius",
+                    "component/input/field/height",
+                    "component/input/field/border-color",
+                    "component/input/field/padding-horizontal"
+                ],
+                "Autocomplete": [
+                    "component/input/field/radius",
+                    "component/input/field/height",
+                    "component/input/field/border-color",
+                    "component/input/field/padding-horizontal"
                 ]
             },
             "tokens": [
@@ -2511,6 +2613,114 @@
                         "site-loovi": "border/radius/300",
                         "app-cliente": "border/radius/300"
                     }
+                },
+                {
+                    "name": "component/input/field/height",
+                    "id": "VariableID:5533:2",
+                    "resolvedType": "FLOAT",
+                    "component": "Input",
+                    "binds": "Outlined field frame height (Input, InputNumber, InputPassword, InputSelect, InputDatePicker, Autocomplete)",
+                    "aliasByMode": {
+                        "escritorio-virtual": "56",
+                        "site-loovi": "56",
+                        "app-cliente": "56"
+                    }
+                },
+                {
+                    "name": "component/input/field/border-color",
+                    "id": "VariableID:5533:3",
+                    "resolvedType": "COLOR",
+                    "component": "Input",
+                    "binds": "Field stroke on state=default|disabled (hover/focus/error keep feedback tokens)",
+                    "aliasByMode": {
+                        "escritorio-virtual": "color/border/1",
+                        "site-loovi": "color/border/1",
+                        "app-cliente": "color/border/1"
+                    }
+                },
+                {
+                    "name": "component/input/field/padding-horizontal",
+                    "id": "VariableID:5533:4",
+                    "resolvedType": "FLOAT",
+                    "component": "Input",
+                    "binds": "Field left/right padding on sides without icon (icon sides keep their own spacing)",
+                    "aliasByMode": {
+                        "escritorio-virtual": "spacing/300",
+                        "site-loovi": "spacing/300",
+                        "app-cliente": "spacing/300"
+                    }
+                },
+                {
+                    "name": "component/search-bar/container/radius",
+                    "id": "VariableID:5533:5",
+                    "resolvedType": "FLOAT",
+                    "component": "SearchBar",
+                    "binds": "SearchBar root + stateLayer corner radius",
+                    "aliasByMode": {
+                        "escritorio-virtual": "border/radius/full",
+                        "site-loovi": "border/radius/full",
+                        "app-cliente": "border/radius/full"
+                    }
+                },
+                {
+                    "name": "component/search-bar/container/height",
+                    "id": "VariableID:5533:6",
+                    "resolvedType": "FLOAT",
+                    "component": "SearchBar",
+                    "binds": "SearchBar root height",
+                    "aliasByMode": {
+                        "escritorio-virtual": "56",
+                        "site-loovi": "56",
+                        "app-cliente": "56"
+                    }
+                },
+                {
+                    "name": "component/search-bar/container/background",
+                    "id": "VariableID:5533:7",
+                    "resolvedType": "COLOR",
+                    "component": "SearchBar",
+                    "binds": "SearchBar stateLayer resting fill (no stroke); hover/pressed/disabled keep interactive/*",
+                    "aliasByMode": {
+                        "escritorio-virtual": "color/background-surface/0",
+                        "site-loovi": "color/background-surface/0",
+                        "app-cliente": "color/background-surface/0"
+                    }
+                },
+                {
+                    "name": "component/verification-code-input-item/container/radius",
+                    "id": "VariableID:5533:8",
+                    "resolvedType": "FLOAT",
+                    "component": "VerificationCodeInputItem",
+                    "binds": "OTP cell corner radius",
+                    "aliasByMode": {
+                        "escritorio-virtual": "border/radius/300",
+                        "site-loovi": "border/radius/300",
+                        "app-cliente": "border/radius/300"
+                    }
+                },
+                {
+                    "name": "component/verification-code-input-item/container/height",
+                    "id": "VariableID:5533:9",
+                    "resolvedType": "FLOAT",
+                    "component": "VerificationCodeInputItem",
+                    "binds": "OTP cell height (cell is 56 wide and fills the code row)",
+                    "aliasByMode": {
+                        "escritorio-virtual": "48",
+                        "site-loovi": "48",
+                        "app-cliente": "48"
+                    }
+                },
+                {
+                    "name": "component/verification-code-input-item/container/border-color",
+                    "id": "VariableID:5533:10",
+                    "resolvedType": "COLOR",
+                    "component": "VerificationCodeInputItem",
+                    "binds": "OTP cell stroke on state=default|disabled",
+                    "aliasByMode": {
+                        "escritorio-virtual": "color/border/1",
+                        "site-loovi": "color/border/1",
+                        "app-cliente": "color/border/1"
+                    }
                 }
             ],
             "notes": [
@@ -2522,7 +2732,9 @@
                 "component/list-action/container/radius is shared by ListActionDropdown and List (plain|dropdown): EV→border/radius/200; site-loovi|app-cliente→border/radius/500 (not full).",
                 "Modal shell radius binds component/modal/container/radius — EV|site-loovi→border/radius/600 (24); app-cliente→border/radius/800 (32). Do not hardcode radius/600 on the Modal root.",
                 "SectionHeader action binds component/section-header/action/background + radius — EV→surface/0 + button radius/sm; site-loovi|app-cliente→surface/2 + radius/full.",
-                "Card radius binds component/card/container/radius on CardHorizontal, CardStacked and Card*Item — all modes → border/radius/300 (12) for now; per-product value pending design. Do not hardcode border/radius/300 on card roots."
+                "Card radius binds component/card/container/radius on CardHorizontal, CardStacked and Card*Item — all modes → border/radius/300 (12) for now; per-product value pending design. Do not hardcode border/radius/300 on card roots.",
+                "Field anatomy (component/input/field/height|border-color|padding-horizontal), SearchBar (component/search-bar/container/*) and OTP cell (component/verification-code-input-item/container/*) are product-theme tokens with the same value in all modes (2026-12-15). They exist so product DSs can generate their theme presets from product-theme.resolved.json; change per mode only with a design decision.",
+                "Read-only fields: the S2 Input has no read-only state on purpose — read-only renders as the default field (same radius/height/border/fill); non-editable semantics belong to runtime."
             ]
         }
     },
@@ -3252,6 +3464,33 @@
                             "app-cliente": 9999
                         },
                         "$description": "product-theme component/input/field/radius — bound on outlined field container corner radius. escritorio-virtual→border/radius/200; site-loovi→border/radius/full; app-cliente→border/radius/full."
+                    },
+                    "height": {
+                        "$type": "dimension",
+                        "$value": {
+                            "escritorio-virtual": 56,
+                            "site-loovi": 56,
+                            "app-cliente": 56
+                        },
+                        "$description": "product-theme component/input/field/height — Outlined field frame height (Input, InputNumber, InputPassword, InputSelect, InputDatePicker, Autocomplete). All modes → 56."
+                    },
+                    "border-color": {
+                        "$type": "color",
+                        "$value": {
+                            "escritorio-virtual": "#727688",
+                            "site-loovi": "#727688",
+                            "app-cliente": "#727688"
+                        },
+                        "$description": "product-theme component/input/field/border-color — Field stroke on state=default|disabled (hover/focus/error keep feedback tokens). All modes → color/border/1."
+                    },
+                    "padding-horizontal": {
+                        "$type": "dimension",
+                        "$value": {
+                            "escritorio-virtual": 24,
+                            "site-loovi": 24,
+                            "app-cliente": 24
+                        },
+                        "$description": "product-theme component/input/field/padding-horizontal — Field left/right padding on sides without icon (icon sides keep their own spacing). All modes → spacing/300 (24)."
                     }
                 }
             },
@@ -3326,6 +3565,68 @@
                             "app-cliente": 12
                         },
                         "$description": "product-theme component/card/container/radius — bound on CardHorizontal|CardStacked root/content/slot and Card*Item corners. All modes → border/radius/300 (12) until design sets a per-product value."
+                    }
+                }
+            },
+            "search-bar": {
+                "container": {
+                    "radius": {
+                        "$type": "dimension",
+                        "$value": {
+                            "escritorio-virtual": 9999,
+                            "site-loovi": 9999,
+                            "app-cliente": 9999
+                        },
+                        "$description": "product-theme component/search-bar/container/radius — SearchBar root + stateLayer corner radius. All modes → border/radius/full (9999)."
+                    },
+                    "height": {
+                        "$type": "dimension",
+                        "$value": {
+                            "escritorio-virtual": 56,
+                            "site-loovi": 56,
+                            "app-cliente": 56
+                        },
+                        "$description": "product-theme component/search-bar/container/height — SearchBar root height. All modes → 56."
+                    },
+                    "background": {
+                        "$type": "color",
+                        "$value": {
+                            "escritorio-virtual": "#FCFCFE",
+                            "site-loovi": "#FCFCFE",
+                            "app-cliente": "#FCFCFE"
+                        },
+                        "$description": "product-theme component/search-bar/container/background — SearchBar stateLayer resting fill (no stroke); hover/pressed/disabled keep interactive/*. All modes → color/background-surface/0."
+                    }
+                }
+            },
+            "verification-code-input-item": {
+                "container": {
+                    "radius": {
+                        "$type": "dimension",
+                        "$value": {
+                            "escritorio-virtual": 12,
+                            "site-loovi": 12,
+                            "app-cliente": 12
+                        },
+                        "$description": "product-theme component/verification-code-input-item/container/radius — OTP cell corner radius. All modes → border/radius/300 (12)."
+                    },
+                    "height": {
+                        "$type": "dimension",
+                        "$value": {
+                            "escritorio-virtual": 48,
+                            "site-loovi": 48,
+                            "app-cliente": 48
+                        },
+                        "$description": "product-theme component/verification-code-input-item/container/height — OTP cell height (cell is 56 wide and fills the code row). All modes → 48."
+                    },
+                    "border-color": {
+                        "$type": "color",
+                        "$value": {
+                            "escritorio-virtual": "#727688",
+                            "site-loovi": "#727688",
+                            "app-cliente": "#727688"
+                        },
+                        "$description": "product-theme component/verification-code-input-item/container/border-color — OTP cell stroke on state=default|disabled. All modes → color/border/1."
                     }
                 }
             }
@@ -5922,7 +6223,8 @@
                     "shared feedback: color/border-feedback/primary|danger, interactive/focus, feedback/danger",
                     "no field fill on disabled",
                     "component/input/field/radius",
-                    "body/large/regular|body/small/regular"
+                    "body/large/regular|body/small/regular",
+                    "product-theme component/input/field/radius|height|border-color|padding-horizontal (field frame)"
                 ],
                 "accessibility": "role=combobox with aria-autocomplete=list, aria-expanded, aria-controls, aria-activedescendant; external listbox/options; aria-invalid on error; aria-disabled when disabled; label associated; supporting via aria-describedby.",
                 "composition": [
@@ -8213,7 +8515,8 @@
                     "body/large/regular value/placeholder/resting; body/small/regular floating label/supporting",
                     "product-theme component/input/field/radius (EV→200; site-loovi|app-cliente→full)",
                     "spacing/050|100|200|300|700; border/width/012|025",
-                    "Status text uses text/{status} (AA) — rebound from feedback/{status} on 2026-11-23."
+                    "Status text uses text/{status} (AA) — rebound from feedback/{status} on 2026-11-23.",
+                    "product-theme component/input/field/radius|height|border-color|padding-horizontal (field frame)"
                 ],
                 "accessibility": "Associate label; aria-invalid on error; aria-describedby for supporting/error; aria-disabled when disabled; focus via interactive/focus.",
                 "productTheme": {
@@ -8399,7 +8702,8 @@
                     "shared feedback: color/border-feedback/primary|danger, interactive/focus, feedback/danger",
                     "SelectCountry + DividerVertical nested DS tokens",
                     "no field fill on disabled",
-                    "Status text uses text/{status} (AA) — rebound from feedback/{status} on 2026-11-23."
+                    "Status text uses text/{status} (AA) — rebound from feedback/{status} on 2026-11-23.",
+                    "product-theme component/input/field/radius|height|border-color|padding-horizontal (field frame)"
                 ],
                 "accessibility": "Labeled input; aria-invalid on error; aria-disabled when disabled; country trigger separately named when showSelectCountry=true; payment mark aria-hidden when label names card field.",
                 "composition": [
@@ -8482,7 +8786,8 @@
                     "errorTrailingA11y": "state=error shows trailingIconError beside visibilityAction",
                     "disabledNoFill": "appearance=default disabled has no field fill; inverse field always transparent",
                     "vsInputNumberSelect": "Do not use as Input, InputNumber, InputSelect, SearchBar or Autocomplete",
-                    "reactFieldFrame": "React FieldFrame (shared by Input, InputPassword, InputSelect, InputNumber, InputTextArea, InputDatePicker, Autocomplete): the outlined stroke sits on the field top edge with the floating label centered on it (fieldset pulled up by half the legend line-height; legend/label metrics pinned against global CSS resets such as Bootstrap reboot). Field padding-x spacing/300 (24); floating + resting label aligned with the value (24, or 52 with leadingIcon); supporting row 4px below (spacing/050) with padding-x spacing/200 (16) — Figma. Fixed 2026-11-24 (label looked detached from the field in Escritório Virtual)."
+                    "reactFieldFrame": "React FieldFrame (shared by Input, InputPassword, InputSelect, InputNumber, InputTextArea, InputDatePicker, Autocomplete): the outlined stroke sits on the field top edge with the floating label centered on it (fieldset pulled up by half the legend line-height; legend/label metrics pinned against global CSS resets such as Bootstrap reboot). Field padding-x spacing/300 (24); floating + resting label aligned with the value (24, or 52 with leadingIcon); supporting row 4px below (spacing/050) with padding-x spacing/200 (16) — Figma. Fixed 2026-11-24 (label looked detached from the field in Escritório Virtual).",
+                    "fieldRadius": "Field corner radius binds component/input/field/radius (EV→200; site-loovi|app-cliente→full), like Input. The nested visibilityAction Button keeps component/button/container/radius/sm."
                 },
                 "tokenRules": [
                     "default: color/background-surface/0, color/border/1, text/primary|secondary|placeholder|brand",
@@ -8490,7 +8795,8 @@
                     "shared feedback: color/border-feedback/primary|danger, interactive/focus, feedback/danger",
                     "Button nested DS tokens",
                     "no Color/Content/Ghost",
-                    "Status text uses text/{status} (AA) — rebound from feedback/{status} on 2026-11-23."
+                    "Status text uses text/{status} (AA) — rebound from feedback/{status} on 2026-11-23.",
+                    "product-theme component/input/field/radius|height|border-color|padding-horizontal (field frame)"
                 ],
                 "accessibility": "Password field; show/hide button named Mostrar senha / Ocultar senha; aria-invalid on error; aria-describedby; aria-disabled when disabled.",
                 "composition": [
@@ -8579,7 +8885,8 @@
                     "color/border-feedback/danger (error)",
                     "text/primary | text/placeholder (disabled digit)",
                     "border/radius/300; spacing/050|100; border/width/012; spacing/0 (ring offset/radius)",
-                    "body/large/regular"
+                    "body/large/regular",
+                    "product-theme component/verification-code-input-item/container/radius (→ border/radius/300), /height (48), /border-color (→ color/border/1, default|disabled)"
                 ],
                 "accessibility": "Single-character input/spinbutton segment; announce errors on the group; aria-disabled when disabled.",
                 "composition": [
@@ -9144,7 +9451,8 @@
                     "no field fill on disabled (appearance=default)",
                     "spacing/050|100|200|300|700; component/input/field/radius; border/width/012|025",
                     "body/large/regular value/placeholder/resting; body/small/regular floating label/supporting",
-                    "Status text uses text/{status} (AA) — rebound from feedback/{status} on 2026-11-23."
+                    "Status text uses text/{status} (AA) — rebound from feedback/{status} on 2026-11-23.",
+                    "product-theme component/input/field/radius|height|border-color|padding-horizontal (field frame)"
                 ],
                 "accessibility": "Associate label; aria-invalid on error; aria-haspopup=dialog when calendar opens; aria-disabled when disabled; focus via interactive/focus.",
                 "composition": [
@@ -9213,7 +9521,8 @@
                     "shared feedback: color/border-feedback/primary|danger, interactive/focus, feedback/danger",
                     "spacing/050|100|200|300|700; component/input/field/radius; border/width/012|025",
                     "body/large/regular value/placeholder/resting; body/small/regular floating label/supporting",
-                    "Status text uses text/{status} (AA) — rebound from feedback/{status} on 2026-11-23."
+                    "Status text uses text/{status} (AA) — rebound from feedback/{status} on 2026-11-23.",
+                    "product-theme component/input/field/radius|height|border-color|padding-horizontal (field frame)"
                 ],
                 "accessibility": "Combobox; aria-expanded/aria-controls when floating ListActionDropdown is open; aria-invalid on error; aria-disabled when disabled; focus via interactive/focus.",
                 "composition": [
@@ -10232,12 +10541,13 @@
                     "vsSearchViewsInput": "Do not use as SearchViewFullscreen, SearchViewModal, Input, or Select"
                 },
                 "tokenRules": [
-                    "color/background-surface/0",
+                    "product-theme component/search-bar/container/background (→ color/background-surface/0)",
                     "interactive/hover|pressed|disabled-surface|focus",
                     "text/primary|secondary|placeholder",
-                    "border/radius/full",
+                    "product-theme component/search-bar/container/radius (→ border/radius/full)",
                     "body/large/regular|body/medium/medium",
-                    "Button + Avatar nested DS tokens"
+                    "Button + Avatar nested DS tokens",
+                    "product-theme component/search-bar/container/height (56)"
                 ],
                 "accessibility": "role=search or search landmark; actions as named buttons; decorative overlay icons aria-hidden when the control has an accessible name.",
                 "composition": [
@@ -12140,6 +12450,7 @@
             }
         },
         "recentUpdates": [
+            "Product theme: 9 new tokens with the same value in all modes (no visual change) — field anatomy component/input/field/height (56), /border-color (→ color/border/1), /padding-horizontal (→ spacing/300) bound on Input, InputNumber, InputPassword, InputSelect, InputDatePicker and Autocomplete; SearchBar component/search-bar/container/radius (full), /height (56), /background (→ surface/0); OTP component/verification-code-input-item/container/radius (→ radius/300), /height (48), /border-color (→ border/1). Read-only documented as the default field. InputPassword docs now state the field radius token.",
             "Product theme: new component/card/container/radius (all modes → border/radius/300, bound on CardHorizontal, CardStacked and Card*Item in Figma); AppHeader avatar on site-loovi|app-cliente now aliases new semantic color/background-surface/on-brand-subtle (primitive-colors/white-16). Docs: color/actions/primary described as sapphire #516CE7 (governance brandSurface, palette/brand, painelHomeTokenMap). New machine-readable export packages/tokens/product-theme.resolved.json.",
             "Banner: status=info background now uses the system feedback family on both emphases (background-feedback-primary/system and background-feedback-secondary/system), as changed in Figma — React CSS, Flutter LooviBanner, tests and goldens aligned.",
             "color/border/2 re-aliased from graph (#C0C0C0) to primitive-colors/platinum (#D6D6D6, 1.42:1 on surface/0) — visible area demarcation, softer than graph and clearly apart from border/1 (#727688). Figma VariableID:45:5193.",

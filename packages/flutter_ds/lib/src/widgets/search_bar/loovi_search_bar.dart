@@ -145,7 +145,7 @@ class _LooviSearchBarState extends State<LooviSearchBar> {
     } else if (_pressed) {
       fill = t.interactive.pressed;
     } else {
-      fill = t.color.backgroundSurface0;
+      fill = t.component.searchBar.containerBackground;
     }
     final leadingColor = disabled ? t.text.placeholder : t.text.primary;
     final trailingColor = disabled ? t.text.placeholder : t.text.secondary;
@@ -226,11 +226,11 @@ class _LooviSearchBarState extends State<LooviSearchBar> {
     final bar = DecoratedBox(
       decoration: BoxDecoration(
         color: fill,
-        borderRadius: BorderRadius.circular(t.radius.full),
+        borderRadius: BorderRadius.circular(t.component.searchBar.containerRadius),
         border: (_focused && _enabled) ? Border.all(color: t.interactive.focus, width: t.borderWidth.s025) : null,
       ),
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: t.spacing.s700),
+        constraints: BoxConstraints(minHeight: t.component.searchBar.containerHeight),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: t.spacing.s050),
           child: row,

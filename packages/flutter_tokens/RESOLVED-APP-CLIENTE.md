@@ -1,6 +1,6 @@
 # loovi_tokens — mode `app-cliente` resolvido
 
-> Gerado por `tool/generate_tokens.mjs` a partir do seed (revision `2026-12-14-product-theme-card-avatar`). Não editar à mão.
+> Gerado por `tool/generate_tokens.mjs` a partir do seed (revision `2026-12-15-product-theme-field-search-otp`). Não editar à mão.
 
 | Path | Alias (seed) | Cadeia | Valor final | Unidade | Dart |
 | --- | --- | --- | --- | --- | --- |
@@ -22,12 +22,21 @@
 | `component/modal-header/close-action/radius` | `border/radius/full` | border/radius/full | 9999 (full) | dp | `tokens.component.modalHeader.closeActionRadius` |
 | `component/modal-header/close-action/size-mobile` | `32` | literal | 32 | dp | `tokens.component.modalHeader.closeActionSizeMobile` |
 | `component/input/field/radius` | `border/radius/full` | border/radius/full | 9999 (full) | dp | `tokens.component.input.fieldRadius` |
+| `component/input/field/height` | `56` | literal | 56 | dp | `tokens.component.input.fieldHeight` |
+| `component/input/field/border-color` | `color/border/1` | color/border/1 | `0xFF727688` (#727688) | cor ARGB | `tokens.component.input.fieldBorderColor` |
+| `component/input/field/padding-horizontal` | `spacing/300` | spacing/300 | 24 | dp | `tokens.component.input.fieldPaddingHorizontal` |
 | `component/input-textarea/field/radius` | `border/radius/500` | border/radius/500 | 20 | dp | `tokens.component.inputTextarea.fieldRadius` |
 | `component/list-action/container/radius` | `border/radius/500` | border/radius/500 | 20 | dp | `tokens.component.listAction.containerRadius` |
 | `component/modal/container/radius` | `border/radius/800` | border/radius/800 | 32 | dp | `tokens.component.modal.containerRadius` |
 | `component/section-header/action/background` | `color/background-surface/2` | color/background-surface/2 | `0xFFE7EFFC` (#E7EFFC) | cor ARGB | `tokens.component.sectionHeader.actionBackground` |
 | `component/section-header/action/radius` | `border/radius/full` | border/radius/full | 9999 (full) | dp | `tokens.component.sectionHeader.actionRadius` |
 | `component/card/container/radius` | `border/radius/300` | border/radius/300 | 12 | dp | `tokens.component.card.containerRadius` |
+| `component/search-bar/container/radius` | `border/radius/full` | border/radius/full | 9999 (full) | dp | `tokens.component.searchBar.containerRadius` |
+| `component/search-bar/container/height` | `56` | literal | 56 | dp | `tokens.component.searchBar.containerHeight` |
+| `component/search-bar/container/background` | `color/background-surface/0` | color/background-surface/0 | `0xFFFCFCFE` (#FCFCFE) | cor ARGB | `tokens.component.searchBar.containerBackground` |
+| `component/verification-code-input-item/container/radius` | `border/radius/300` | border/radius/300 | 12 | dp | `tokens.component.verificationCodeInputItem.containerRadius` |
+| `component/verification-code-input-item/container/height` | `48` | literal | 48 | dp | `tokens.component.verificationCodeInputItem.containerHeight` |
+| `component/verification-code-input-item/container/border-color` | `color/border/1` | color/border/1 | `0xFF727688` (#727688) | cor ARGB | `tokens.component.verificationCodeInputItem.containerBorderColor` |
 
 Tokens do product-theme ausentes em `tokens.component` do seed (só em `meta.productTheme`): 0.
 

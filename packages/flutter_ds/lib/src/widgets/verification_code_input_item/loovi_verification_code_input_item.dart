@@ -50,7 +50,7 @@ class LooviVerificationCodeInputItem extends StatelessWidget {
     switch (state) {
       case LooviVerificationCodeInputItemState.standard:
       case LooviVerificationCodeInputItemState.disabled:
-        stroke = t.color.border1;
+        stroke = t.component.verificationCodeInputItem.containerBorderColor;
       case LooviVerificationCodeInputItemState.focus:
         stroke = t.interactive.focus;
       case LooviVerificationCodeInputItemState.error:
@@ -60,12 +60,12 @@ class LooviVerificationCodeInputItem extends StatelessWidget {
 
     return Container(
       width: width ?? t.spacing.s700,
-      constraints: BoxConstraints(minHeight: t.spacing.s600),
+      constraints: BoxConstraints(minHeight: t.component.verificationCodeInputItem.containerHeight),
       padding: EdgeInsets.symmetric(vertical: t.spacing.s050, horizontal: t.spacing.s100),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: t.color.backgroundSurface0,
-        borderRadius: BorderRadius.circular(t.radius.s300),
+        borderRadius: BorderRadius.circular(t.component.verificationCodeInputItem.containerRadius),
         border: Border.all(color: stroke, width: t.borderWidth.s012),
         boxShadow: ring
             ? [BoxShadow(color: t.color.elevationFocus, spreadRadius: t.spacing.s050, blurRadius: t.spacing.s0)]
