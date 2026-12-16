@@ -137,14 +137,13 @@ class LooviSwitchControl extends StatelessWidget {
   final bool disabled;
   final bool focused;
 
-  static const Duration _duration = Duration(milliseconds: 150);
 
   @override
   Widget build(BuildContext context) {
     final t = LooviTokens.of(context);
     final md = size == LooviSwitchSize.md;
     // Reduced motion (system "remove animations"): jump to the end state.
-    final duration = (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : _duration;
+    final duration = (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : t.duration.fast;
 
     // Geometry (Figma 3653:4741): md 56×32 / thumb 24 / inset 4;
     // sm 40×20 / thumb 16 / inset 2.
@@ -205,7 +204,7 @@ class LooviSwitchControl extends StatelessWidget {
             ),
             AnimatedPositioned(
               duration: duration,
-              curve: Curves.easeOut,
+              curve: t.easing.easeOut,
               top: inset,
               left: checked ? trackW - thumb - inset : inset,
               width: thumb,

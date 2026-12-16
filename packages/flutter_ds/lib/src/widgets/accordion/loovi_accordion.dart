@@ -138,7 +138,8 @@ class _LooviAccordionState extends State<LooviAccordion> {
     final ink = disabled ? t.text.secondary : t.text.primary;
     final padX = widget.padding == LooviAccordionPadding.padded ? t.spacing.s150 : t.spacing.s0;
     final reduced = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    const duration = Duration(milliseconds: 200);
+    // Seed rules.motion: motion/duration/base + motion/easing/ease-in-out.
+    final duration = t.duration.base;
 
     final heading = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -269,7 +270,7 @@ class _LooviAccordionState extends State<LooviAccordion> {
             ClipRect(
               child: AnimatedSize(
                 duration: duration,
-                curve: Curves.easeInOut,
+                curve: t.easing.easeInOut,
                 alignment: Alignment.topCenter,
                 child: panel,
               ),

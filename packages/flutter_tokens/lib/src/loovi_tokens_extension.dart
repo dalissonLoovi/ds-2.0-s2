@@ -43,6 +43,8 @@ class LooviTokens extends ThemeExtension<LooviTokens> {
   LooviRadius get radius => const LooviRadius._();
   LooviBorderWidth get borderWidth => const LooviBorderWidth._();
   LooviOpacity get opacity => const LooviOpacity._();
+  LooviDurations get duration => const LooviDurations._();
+  LooviEasings get easing => const LooviEasings._();
   LooviBreakpoints get breakpoint => const LooviBreakpoints._();
   LooviTypography get typography => const LooviTypography._();
   LooviEffects get effects => const LooviEffects._();

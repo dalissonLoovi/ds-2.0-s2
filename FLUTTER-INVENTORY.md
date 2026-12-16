@@ -1,9 +1,9 @@
 # Inventário Flutter — DS S2
 
-> Gerado por `packages/flutter_ds/tool/generate_catalog.mjs` (seed `2026-12-15-focus-docs-sync`). Não editar à mão.
+> Gerado por `packages/flutter_ds/tool/generate_catalog.mjs` (seed `2026-12-16-component-gaps-motion`). Não editar à mão.
 > "Entra no app" é uma triagem inicial para o App Cliente; revisar antes de cada nova onda.
 
-Total: 130 componentes · Flutter: 102 · fora do app: 28
+Total: 130 componentes · Flutter: 103 · fora do app: 27
 
 | Componente | nodeId | React | Flutter | Entra no app |
 | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Total: 130 componentes · Flutter: 102 · fora do app: 28
 | ChipGroup | `3667:2570` | sim | ✅ onda 3 | sim |
 | ChipTag | `3653:23220` | sim | ✅ onda 1 | sim |
 | DividerHorizontal | `3653:22914` | sim | ✅ onda 2 | sim |
-| DividerVertical | `3653:22924` | sim | — | não (web/backoffice) |
+| DividerVertical | `3653:22924` | sim | ✅ onda 6 | sim |
 | FileUploader | `3581:4454` | sim | ✅ onda 5 | sim |
 | FileUploaderDropzoneItem | `3581:5628` | sim | ✅ onda 5 | sim |
 | FileUploaderItem | `3581:5641` | sim | ✅ onda 5 | sim |

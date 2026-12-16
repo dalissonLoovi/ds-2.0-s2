@@ -13,9 +13,9 @@ enum LooviButtonVariant { solid, outline, text }
 /// Seed `Button.size`. Heights 40 / 48 / 56 (`spacing/500|600|700`).
 enum LooviButtonSize { sm, md, lg }
 
-/// Seed `Button.intent`. `secondary` is intentional-sparse in the seed: it is
-/// published only for `variant=solid, size=md`. On outline/text it paints like
-/// `primary` (no frame to copy).
+/// Seed `Button.intent`. `secondary` exists only for `variant=solid`, in
+/// sm|md|lg (seed `rules.intentSecondarySparse`). There is no outline/text
+/// secondary: on those variants it paints like `primary`.
 enum LooviButtonIntent { primary, success, danger, secondary }
 
 /// Seed `Button.appearance` (`default | inverse`). `default` is a reserved word
@@ -113,13 +113,14 @@ class LooviButton extends StatefulWidget {
   /// Seed `showIcon` — toggles [leadingIcon].
   final bool showIcon;
 
-  /// Seed `Icon` (INSTANCE_SWAP for leadingIcon): lg 24, md 20, sm 16.
+  /// Seed `Icon` (INSTANCE_SWAP for leadingIcon): `component/button/icon/size/*`.
   final String leadingIcon;
 
   /// Seed `showTrailingIcon`.
   final bool showTrailingIcon;
 
-  /// Seed `trailingIcon` (default chevron-right-outline): lg|md 24, sm 16.
+  /// Seed `trailingIcon` (default chevron-right-outline). Same box as the
+  /// leading icon: `component/button/icon/size/lg|md|sm` (24 · 20 · 16).
   final String trailingIcon;
 
   /// Seed `state=loading`: spinner-only, blocks activation, busy semantics.
@@ -331,9 +332,9 @@ class _LooviButtonState extends State<LooviButton> {
           t.spacing.s400,
           t.spacing.s200,
           t.spacing.s100,
-          t.spacing.s300,
-          t.spacing.s300,
-          t.spacing.s300,
+          t.component.button.iconSizeLg,
+          t.component.button.iconSizeLg,
+          t.component.button.spinnerSizeLg,
           t.typography.bodyLargeMedium,
         ),
       LooviButtonSize.md => (
@@ -341,9 +342,9 @@ class _LooviButtonState extends State<LooviButton> {
           t.spacing.s300,
           t.spacing.s150,
           t.spacing.s100,
-          t.spacing.s250,
-          t.spacing.s300,
-          t.spacing.s300,
+          t.component.button.iconSizeMd,
+          t.component.button.iconSizeMd,
+          t.component.button.spinnerSizeMd,
           t.typography.bodyMediumMedium,
         ),
       LooviButtonSize.sm => (
@@ -351,9 +352,9 @@ class _LooviButtonState extends State<LooviButton> {
           t.spacing.s200,
           t.spacing.s100,
           t.spacing.s050,
-          t.spacing.s200,
-          t.spacing.s200,
-          t.spacing.s250,
+          t.component.button.iconSizeSm,
+          t.component.button.iconSizeSm,
+          t.component.button.spinnerSizeSm,
           t.typography.bodySmallMedium,
         ),
     };
@@ -363,7 +364,7 @@ class _LooviButtonState extends State<LooviButton> {
 
     Widget content;
     if (widget.loading) {
-      // Figma: LoadingSpinner size=sm instance resized to 24/24/20.
+      // Figma: LoadingSpinner size=sm instance at component/button/spinner/size/*.
       content = LooviLoadingSpinner(
         size: LooviLoadingSpinnerSize.sm,
         dimension: spinnerSize,

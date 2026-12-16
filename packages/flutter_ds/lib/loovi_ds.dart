@@ -41,6 +41,7 @@ export 'src/widgets/avatar/loovi_avatar.dart';
 export 'src/widgets/badge/loovi_badge.dart';
 export 'src/widgets/banner/loovi_banner.dart';
 export 'src/widgets/divider_horizontal/loovi_divider_horizontal.dart';
+export 'src/widgets/divider_vertical/loovi_divider_vertical.dart';
 export 'src/widgets/loading_spinner/loovi_loading_spinner.dart';
 export 'src/widgets/offer_product_card/loovi_offer_product_card.dart';
 export 'src/widgets/quick_access_tile/loovi_quick_access_tile.dart';

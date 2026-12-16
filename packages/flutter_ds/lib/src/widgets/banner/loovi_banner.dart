@@ -24,17 +24,17 @@ enum LooviBannerEmphasis { primary, secondary }
 ///   status=info uses the `system` feedback family on both emphases
 ///   (`background-feedback-primary|secondary/system`, Figma 2026-12-10). Radius
 ///   `border/radius/300`, padding-x `spacing/200`, gap messageContent →
-///   action `spacing/100` (Figma itemSpacing 8 unbound — reported).
+///   action `spacing/100`.
 /// - messageContent: min height `spacing/400`, padding-y `spacing/100` (the
-///   root's), gap `spacing/100`; icon 18 (`spacing/200` + `spacing/025`, no
-///   18 token) check-outline | alert-triangle-outline | info-circle-outline |
+///   root's), gap `spacing/100`; icon `component/banner/icon/size` (18) check-outline | alert-triangle-outline | info-circle-outline |
 ///   alert-circle-outline in `text/primary` (on a saturated feedback fill a
 ///   feedback/* icon would vanish — Figma binds text/primary).
 /// - message: `body/small/regular` + `text/primary` on both emphases.
 /// - action (seed `showAction`): [LooviButton] text / sm / primary (label
-///   `text/primary`). The Figma instance is a compact 28-tall text button;
-///   the widget keeps the DS Button (40 paint, 48 dp target), whose target
-///   exactly fills the 48-tall banner row.
+///   `text/primary`), standard sm geometry (40 paint, 48 dp target). A
+///   Banner with action is 56 tall (seed `rules.action`); without, 48.
+/// - layout (seed `rules.reflow`): the action stays on the message row at
+///   its intrinsic width; the message wraps freely.
 ///
 /// Accessibility (seed): the announcement is "{status word}. {message}";
 /// live region (role=alert) only for warning | danger; the icon is
@@ -123,8 +123,7 @@ class LooviBanner extends StatelessWidget {
         child: Row(
           children: [
             if (showIcon) ...[
-              // Figma 18 × 18: no spacing token of that value.
-              LooviIcon(iconFor(status), size: t.spacing.s200 + t.spacing.s025, color: t.text.primary),
+              LooviIcon(iconFor(status), size: t.component.banner.iconSize, color: t.text.primary),
               SizedBox(width: t.spacing.s100),
             ],
             Expanded(
@@ -144,19 +143,25 @@ class LooviBanner extends StatelessWidget {
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: t.spacing.s200),
-        child: Row(
-          children: [
-            Expanded(child: messageContent),
-            if (hasAction) ...[
-              SizedBox(width: t.spacing.s100),
-              LooviButton(
-                label: actionLabel!,
-                onPressed: onAction,
-                variant: LooviButtonVariant.text,
-                size: LooviButtonSize.sm,
-              ),
+        // Seed rules.action: with an action the Banner is 56 tall
+        // (spacing/100 + Button sm 40 + spacing/100); the 48 dp target of the
+        // Button stays inside it, centered.
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: hasAction ? t.spacing.s700 : 0),
+          child: Row(
+            children: [
+              Expanded(child: messageContent),
+              if (hasAction) ...[
+                SizedBox(width: t.spacing.s100),
+                LooviButton(
+                  label: actionLabel!,
+                  onPressed: onAction,
+                  variant: LooviButtonVariant.text,
+                  size: LooviButtonSize.sm,
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

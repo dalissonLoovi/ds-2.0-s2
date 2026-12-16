@@ -761,7 +761,10 @@
                 "wave4": "Wave 4 (2026-11-24): AvatarGroup ring (36 strokes) Color/Background Surface/0 → color/background-surface/0; TextHeader large Spacing/050 → spacing/050; AvatarGroup plus icon remote white → text/secondary."
             },
             "stateLayerBlend": "Plugin API limitation: paint-level blendMode and opacity are dropped on variable-bound paints. Use an absolute stateOverlay node (fill bound to interactive/*, node blendMode LINEAR_BURN) instead of a second paint when building via API.",
-            "iconStroke": "Icon strokes stay at the icon library native 1.5 (Hugeicons / DS contract). Do not bind icon strokes to border/width/* (012 = 1px, 025 = 2px) — decided 2026-11-24."
+            "iconStroke": "Icon strokes stay at the icon library native 1.5 (Hugeicons / DS contract). Do not bind icon strokes to border/width/* (012 = 1px, 025 = 2px) — decided 2026-11-24.",
+            "motion": "Durations and easings come from motion/* (foundation). Reduced motion (OS setting / prefers-reduced-motion / MediaQuery.disableAnimations): every duration → 0 and LoadingSpinner shows a static arc. Components not listed with motion change state instantly (Input, RadioButtonCard, Button, ChipTag).",
+            "hover": "Hover exists only with a pointer (web/desktop). Touch devices never show hover; where a component defines a hover token it applies only to pointer input.",
+            "touchTarget": "Minimum touch target 48 (spacing/600) around the painted box; the painted size does not grow (Button, icon actions, AppHeader actions)."
         },
         "previousCollections": [
             "Colors",
@@ -770,8 +773,13 @@
             "02. Product Theme"
         ],
         "storybookUpdatedAt": "2026-12-16",
-        "storybookRevision": "2026-12-16-overlay-opacity-tokens",
+        "storybookRevision": "2026-12-16-component-gaps-motion",
         "changelog": [
+            {
+                "date": "2026-12-16",
+                "type": "tokens",
+                "summary": "Tokens + rules + Figma: closes the open component gaps of the app-cliente batch 1. New product-theme FLOAT tokens (same alias in every mode): component/button/icon/size/lg|md|sm (24 · 20 · 16), component/button/spinner/size/lg|md|sm (24 · 24 · 20), component/loading-spinner/size/lg|md|sm|xs, /ring/thickness/* (14 · 14 · 18 · 18 %), /spin/portion (67.066 %), component/banner/icon/size (18). New foundation motion/*: duration fast 150 · base 200 · loading-cycle 1200 ms; easing ease-out · ease-in-out · ease-out-cubic · linear. Figma: Button md trailing icon 24 → 20 (icons bound to the size tokens); Banner action back to the standard Button sm (40, Banner with action 56); AppHeader medium|large default title inset 32 → 16 (headingContent spacing/0, like inverse). Explicit rules for Button (icons, loading, secondary solid-only, inverse, outline/text states, touch target), Card shells, ListItem state layer, LoadingSpinner, Input, InputPassword, Banner, ChipTag, Dividers, RadioButtonCard, AppHeader and motion on Accordion/TabsPrimary/TabsSecondary/Switch/ListActionDropdown/Carousel. Flutter: DividerVertical widget."
+            },
             {
                 "date": "2026-12-16",
                 "type": "tokens",
@@ -2239,7 +2247,7 @@
                 "app-cliente"
             ],
             "summary": "Multi-product theming for S2. One published component master stays mode-aware via product-theme aliases — switch escritorio-virtual | site-loovi | app-cliente to preview. Do not fork components per product; do not hardcode product fills/radii on themed slots.",
-            "variableCount": 33,
+            "variableCount": 49,
             "byComponent": {
                 "AppHeader": [
                     "component/app-header/inverse/background",
@@ -2257,7 +2265,13 @@
                     "component/button/container/radius/sm",
                     "component/button/label/color",
                     "component/button/label/font-weight",
-                    "component/button/icon/color"
+                    "component/button/icon/color",
+                    "component/button/icon/size/lg",
+                    "component/button/icon/size/md",
+                    "component/button/icon/size/sm",
+                    "component/button/spinner/size/lg",
+                    "component/button/spinner/size/md",
+                    "component/button/spinner/size/sm"
                 ],
                 "ModalHeader": [
                     "component/modal-header/close-action/background",
@@ -2324,7 +2338,8 @@
                     "component/input/field/radius",
                     "component/input/field/height",
                     "component/input/field/border-color",
-                    "component/input/field/padding-horizontal"
+                    "component/input/field/padding-horizontal",
+                    "component/button/icon/size/sm"
                 ],
                 "InputSelect": [
                     "component/input/field/radius",
@@ -2343,6 +2358,20 @@
                     "component/input/field/height",
                     "component/input/field/border-color",
                     "component/input/field/padding-horizontal"
+                ],
+                "LoadingSpinner": [
+                    "component/loading-spinner/size/lg",
+                    "component/loading-spinner/size/md",
+                    "component/loading-spinner/size/sm",
+                    "component/loading-spinner/size/xs",
+                    "component/loading-spinner/ring/thickness/lg",
+                    "component/loading-spinner/ring/thickness/md",
+                    "component/loading-spinner/ring/thickness/sm",
+                    "component/loading-spinner/ring/thickness/xs",
+                    "component/loading-spinner/spin/portion"
+                ],
+                "Banner": [
+                    "component/banner/icon/size"
                 ]
             },
             "tokens": [
@@ -2741,6 +2770,198 @@
                         "site-loovi": "color/border/1",
                         "app-cliente": "color/border/1"
                     }
+                },
+                {
+                    "name": "component/button/icon/size/lg",
+                    "id": "VariableID:5552:8",
+                    "resolvedType": "FLOAT",
+                    "component": "Button",
+                    "binds": "leadingIcon|trailingIcon width/height (lg)",
+                    "aliasByMode": {
+                        "escritorio-virtual": "spacing/300",
+                        "site-loovi": "spacing/300",
+                        "app-cliente": "spacing/300"
+                    }
+                },
+                {
+                    "name": "component/button/icon/size/md",
+                    "id": "VariableID:5552:9",
+                    "resolvedType": "FLOAT",
+                    "component": "Button",
+                    "binds": "leadingIcon|trailingIcon width/height (md)",
+                    "aliasByMode": {
+                        "escritorio-virtual": "spacing/250",
+                        "site-loovi": "spacing/250",
+                        "app-cliente": "spacing/250"
+                    }
+                },
+                {
+                    "name": "component/button/icon/size/sm",
+                    "id": "VariableID:5552:10",
+                    "resolvedType": "FLOAT",
+                    "component": "Button",
+                    "binds": "leadingIcon|trailingIcon width/height (sm); InputPassword eye",
+                    "aliasByMode": {
+                        "escritorio-virtual": "spacing/200",
+                        "site-loovi": "spacing/200",
+                        "app-cliente": "spacing/200"
+                    }
+                },
+                {
+                    "name": "component/button/spinner/size/lg",
+                    "id": "VariableID:5552:11",
+                    "resolvedType": "FLOAT",
+                    "component": "Button",
+                    "binds": "state=loading spinner diameter (lg)",
+                    "aliasByMode": {
+                        "escritorio-virtual": "spacing/300",
+                        "site-loovi": "spacing/300",
+                        "app-cliente": "spacing/300"
+                    }
+                },
+                {
+                    "name": "component/button/spinner/size/md",
+                    "id": "VariableID:5552:12",
+                    "resolvedType": "FLOAT",
+                    "component": "Button",
+                    "binds": "state=loading spinner diameter (md)",
+                    "aliasByMode": {
+                        "escritorio-virtual": "spacing/300",
+                        "site-loovi": "spacing/300",
+                        "app-cliente": "spacing/300"
+                    }
+                },
+                {
+                    "name": "component/button/spinner/size/sm",
+                    "id": "VariableID:5552:13",
+                    "resolvedType": "FLOAT",
+                    "component": "Button",
+                    "binds": "state=loading spinner diameter (sm)",
+                    "aliasByMode": {
+                        "escritorio-virtual": "spacing/250",
+                        "site-loovi": "spacing/250",
+                        "app-cliente": "spacing/250"
+                    }
+                },
+                {
+                    "name": "component/loading-spinner/size/lg",
+                    "id": "VariableID:5552:14",
+                    "resolvedType": "FLOAT",
+                    "component": "LoadingSpinner",
+                    "binds": "size=lg diameter",
+                    "aliasByMode": {
+                        "escritorio-virtual": "spacing/1000",
+                        "site-loovi": "spacing/1000",
+                        "app-cliente": "spacing/1000"
+                    }
+                },
+                {
+                    "name": "component/loading-spinner/size/md",
+                    "id": "VariableID:5552:15",
+                    "resolvedType": "FLOAT",
+                    "component": "LoadingSpinner",
+                    "binds": "size=md diameter",
+                    "aliasByMode": {
+                        "escritorio-virtual": "spacing/800",
+                        "site-loovi": "spacing/800",
+                        "app-cliente": "spacing/800"
+                    }
+                },
+                {
+                    "name": "component/loading-spinner/size/sm",
+                    "id": "VariableID:5552:16",
+                    "resolvedType": "FLOAT",
+                    "component": "LoadingSpinner",
+                    "binds": "size=sm diameter",
+                    "aliasByMode": {
+                        "escritorio-virtual": "spacing/400",
+                        "site-loovi": "spacing/400",
+                        "app-cliente": "spacing/400"
+                    }
+                },
+                {
+                    "name": "component/loading-spinner/size/xs",
+                    "id": "VariableID:5552:17",
+                    "resolvedType": "FLOAT",
+                    "component": "LoadingSpinner",
+                    "binds": "size=xs diameter",
+                    "aliasByMode": {
+                        "escritorio-virtual": "spacing/300",
+                        "site-loovi": "spacing/300",
+                        "app-cliente": "spacing/300"
+                    }
+                },
+                {
+                    "name": "component/loading-spinner/ring/thickness/lg",
+                    "id": "VariableID:5552:18",
+                    "resolvedType": "FLOAT",
+                    "component": "LoadingSpinner",
+                    "binds": "size=lg ring thickness, % of diameter",
+                    "aliasByMode": {
+                        "escritorio-virtual": 14,
+                        "site-loovi": 14,
+                        "app-cliente": 14
+                    }
+                },
+                {
+                    "name": "component/loading-spinner/ring/thickness/md",
+                    "id": "VariableID:5552:19",
+                    "resolvedType": "FLOAT",
+                    "component": "LoadingSpinner",
+                    "binds": "size=md ring thickness, % of diameter",
+                    "aliasByMode": {
+                        "escritorio-virtual": 14,
+                        "site-loovi": 14,
+                        "app-cliente": 14
+                    }
+                },
+                {
+                    "name": "component/loading-spinner/ring/thickness/sm",
+                    "id": "VariableID:5552:20",
+                    "resolvedType": "FLOAT",
+                    "component": "LoadingSpinner",
+                    "binds": "size=sm ring thickness, % of diameter (also Button loading)",
+                    "aliasByMode": {
+                        "escritorio-virtual": 18,
+                        "site-loovi": 18,
+                        "app-cliente": 18
+                    }
+                },
+                {
+                    "name": "component/loading-spinner/ring/thickness/xs",
+                    "id": "VariableID:5552:21",
+                    "resolvedType": "FLOAT",
+                    "component": "LoadingSpinner",
+                    "binds": "size=xs ring thickness, % of diameter",
+                    "aliasByMode": {
+                        "escritorio-virtual": 18,
+                        "site-loovi": 18,
+                        "app-cliente": 18
+                    }
+                },
+                {
+                    "name": "component/loading-spinner/spin/portion",
+                    "id": "VariableID:5552:22",
+                    "resolvedType": "FLOAT",
+                    "component": "LoadingSpinner",
+                    "binds": "% of motion/duration/loading-cycle spent rotating (linear); rest holds",
+                    "aliasByMode": {
+                        "escritorio-virtual": 67.066,
+                        "site-loovi": 67.066,
+                        "app-cliente": 67.066
+                    }
+                },
+                {
+                    "name": "component/banner/icon/size",
+                    "id": "VariableID:5552:23",
+                    "resolvedType": "FLOAT",
+                    "component": "Banner",
+                    "binds": "messageContent status icon width/height",
+                    "aliasByMode": {
+                        "escritorio-virtual": 18,
+                        "site-loovi": 18,
+                        "app-cliente": 18
+                    }
                 }
             ],
             "notes": [
@@ -2754,7 +2975,8 @@
                 "SectionHeader action binds component/section-header/action/background + radius — EV→surface/0 + button radius/sm; site-loovi|app-cliente→surface/2 + radius/full.",
                 "Card radius binds component/card/container/radius on CardHorizontal, CardStacked and Card*Item — all modes → border/radius/300 (12) for now; per-product value pending design. Do not hardcode border/radius/300 on card roots.",
                 "Field anatomy (component/input/field/height|border-color|padding-horizontal), SearchBar (component/search-bar/container/*) and OTP cell (component/verification-code-input-item/container/*) are product-theme tokens with the same value in all modes (2026-12-15). They exist so product DSs can generate their theme presets from product-theme.resolved.json; change per mode only with a design decision.",
-                "Read-only fields: the S2 Input has no read-only state on purpose — read-only renders as the default field (same radius/height/border/fill); non-editable semantics belong to runtime."
+                "Read-only fields: the S2 Input has no read-only state on purpose — read-only renders as the default field (same radius/height/border/fill); non-editable semantics belong to runtime.",
+                "Mode-invariant component values (Button icon/spinner sizes, LoadingSpinner size/ring/spin, Banner icon) live in product-theme with the same alias in every mode, like component/card/container/radius, so products read every component value from one place."
             ]
         }
     },
@@ -3340,6 +3562,35 @@
                             "site-loovi": "#1A1E1F",
                             "app-cliente": "#FFFFFF"
                         }
+                    },
+                    "size": {
+                        "lg": {
+                            "$type": "dimension",
+                            "$value": {
+                                "escritorio-virtual": 24,
+                                "site-loovi": 24,
+                                "app-cliente": 24
+                            },
+                            "$description": "product-theme component/button/icon/size/lg — leadingIcon|trailingIcon width/height (lg). All modes → spacing/300 (24)."
+                        },
+                        "md": {
+                            "$type": "dimension",
+                            "$value": {
+                                "escritorio-virtual": 20,
+                                "site-loovi": 20,
+                                "app-cliente": 20
+                            },
+                            "$description": "product-theme component/button/icon/size/md — leadingIcon|trailingIcon width/height (md). All modes → spacing/250 (20)."
+                        },
+                        "sm": {
+                            "$type": "dimension",
+                            "$value": {
+                                "escritorio-virtual": 16,
+                                "site-loovi": 16,
+                                "app-cliente": 16
+                            },
+                            "$description": "product-theme component/button/icon/size/sm — leadingIcon|trailingIcon width/height (sm); InputPassword eye. All modes → spacing/200 (16)."
+                        }
                     }
                 },
                 "label": {
@@ -3357,6 +3608,37 @@
                             "escritorio-virtual": "Medium",
                             "site-loovi": "SemiBold",
                             "app-cliente": "Medium"
+                        }
+                    }
+                },
+                "spinner": {
+                    "size": {
+                        "lg": {
+                            "$type": "dimension",
+                            "$value": {
+                                "escritorio-virtual": 24,
+                                "site-loovi": 24,
+                                "app-cliente": 24
+                            },
+                            "$description": "product-theme component/button/spinner/size/lg — state=loading spinner diameter (lg). All modes → spacing/300 (24)."
+                        },
+                        "md": {
+                            "$type": "dimension",
+                            "$value": {
+                                "escritorio-virtual": 24,
+                                "site-loovi": 24,
+                                "app-cliente": 24
+                            },
+                            "$description": "product-theme component/button/spinner/size/md — state=loading spinner diameter (md). All modes → spacing/300 (24)."
+                        },
+                        "sm": {
+                            "$type": "dimension",
+                            "$value": {
+                                "escritorio-virtual": 20,
+                                "site-loovi": 20,
+                                "app-cliente": 20
+                            },
+                            "$description": "product-theme component/button/spinner/size/sm — state=loading spinner diameter (sm). All modes → spacing/250 (20)."
                         }
                     }
                 }
@@ -3647,6 +3929,110 @@
                             "app-cliente": "#727688"
                         },
                         "$description": "product-theme component/verification-code-input-item/container/border-color — OTP cell stroke on state=default|disabled. All modes → color/border/1."
+                    }
+                }
+            },
+            "loading-spinner": {
+                "size": {
+                    "lg": {
+                        "$type": "dimension",
+                        "$value": {
+                            "escritorio-virtual": 80,
+                            "site-loovi": 80,
+                            "app-cliente": 80
+                        },
+                        "$description": "product-theme component/loading-spinner/size/lg — size=lg diameter. All modes → spacing/1000 (80)."
+                    },
+                    "md": {
+                        "$type": "dimension",
+                        "$value": {
+                            "escritorio-virtual": 64,
+                            "site-loovi": 64,
+                            "app-cliente": 64
+                        },
+                        "$description": "product-theme component/loading-spinner/size/md — size=md diameter. All modes → spacing/800 (64)."
+                    },
+                    "sm": {
+                        "$type": "dimension",
+                        "$value": {
+                            "escritorio-virtual": 32,
+                            "site-loovi": 32,
+                            "app-cliente": 32
+                        },
+                        "$description": "product-theme component/loading-spinner/size/sm — size=sm diameter. All modes → spacing/400 (32)."
+                    },
+                    "xs": {
+                        "$type": "dimension",
+                        "$value": {
+                            "escritorio-virtual": 24,
+                            "site-loovi": 24,
+                            "app-cliente": 24
+                        },
+                        "$description": "product-theme component/loading-spinner/size/xs — size=xs diameter. All modes → spacing/300 (24)."
+                    }
+                },
+                "ring": {
+                    "thickness": {
+                        "lg": {
+                            "$type": "number",
+                            "$value": {
+                                "escritorio-virtual": 14,
+                                "site-loovi": 14,
+                                "app-cliente": 14
+                            },
+                            "$description": "product-theme component/loading-spinner/ring/thickness/lg — size=lg ring thickness, % of diameter. All modes → 14."
+                        },
+                        "md": {
+                            "$type": "number",
+                            "$value": {
+                                "escritorio-virtual": 14,
+                                "site-loovi": 14,
+                                "app-cliente": 14
+                            },
+                            "$description": "product-theme component/loading-spinner/ring/thickness/md — size=md ring thickness, % of diameter. All modes → 14."
+                        },
+                        "sm": {
+                            "$type": "number",
+                            "$value": {
+                                "escritorio-virtual": 18,
+                                "site-loovi": 18,
+                                "app-cliente": 18
+                            },
+                            "$description": "product-theme component/loading-spinner/ring/thickness/sm — size=sm ring thickness, % of diameter (also Button loading). All modes → 18."
+                        },
+                        "xs": {
+                            "$type": "number",
+                            "$value": {
+                                "escritorio-virtual": 18,
+                                "site-loovi": 18,
+                                "app-cliente": 18
+                            },
+                            "$description": "product-theme component/loading-spinner/ring/thickness/xs — size=xs ring thickness, % of diameter. All modes → 18."
+                        }
+                    }
+                },
+                "spin": {
+                    "portion": {
+                        "$type": "number",
+                        "$value": {
+                            "escritorio-virtual": 67.066,
+                            "site-loovi": 67.066,
+                            "app-cliente": 67.066
+                        },
+                        "$description": "product-theme component/loading-spinner/spin/portion — % of motion/duration/loading-cycle spent rotating (linear); rest holds. All modes → 67.066."
+                    }
+                }
+            },
+            "banner": {
+                "icon": {
+                    "size": {
+                        "$type": "number",
+                        "$value": {
+                            "escritorio-virtual": 18,
+                            "site-loovi": 18,
+                            "app-cliente": 18
+                        },
+                        "$description": "product-theme component/banner/icon/size — messageContent status icon width/height. All modes → 18."
                     }
                 }
             }
@@ -4399,6 +4785,67 @@
                 "$type": "color",
                 "$value": "#04778A",
                 "$description": "[WCAG-Pass] 5.11:1 on surface/0. Status TEXT (labels, validation messages) and icon-only status. Alias primitive-colors/teal-700. Never use feedback/info for text."
+            }
+        },
+        "motion": {
+            "duration": {
+                "fast": {
+                    "$type": "duration",
+                    "$value": 150,
+                    "$description": "export: motion-duration-fast | ms. Small state changes: Switch thumb/track, ListActionDropdown fade. Reduced motion → 0."
+                },
+                "base": {
+                    "$type": "duration",
+                    "$value": 200,
+                    "$description": "export: motion-duration-base | ms. Expand/collapse and scroll-into-view: Accordion, Tabs, Carousel. Reduced motion → 0."
+                },
+                "loading-cycle": {
+                    "$type": "duration",
+                    "$value": 1200,
+                    "$description": "export: motion-duration-loading-cycle | ms. One LoadingSpinner cycle (rotate, then hold). Reduced motion → static."
+                }
+            },
+            "easing": {
+                "ease-out": {
+                    "$type": "cubicBezier",
+                    "$value": [
+                        0,
+                        0,
+                        0.58,
+                        1
+                    ],
+                    "$description": "export: motion-easing-ease-out | State changes: Switch thumb, dropdown fade, Tabs scroll-into-view."
+                },
+                "ease-in-out": {
+                    "$type": "cubicBezier",
+                    "$value": [
+                        0.42,
+                        0,
+                        0.58,
+                        1
+                    ],
+                    "$description": "export: motion-easing-ease-in-out | Expand/collapse (Accordion)."
+                },
+                "ease-out-cubic": {
+                    "$type": "cubicBezier",
+                    "$value": [
+                        0.215,
+                        0.61,
+                        0.355,
+                        1
+                    ],
+                    "$description": "export: motion-easing-ease-out-cubic | Page change (Carousel)."
+                },
+                "linear": {
+                    "$type": "cubicBezier",
+                    "$value": [
+                        0,
+                        0,
+                        1,
+                        1
+                    ],
+                    "$description": "export: motion-easing-linear | Continuous rotation (LoadingSpinner) and color cross-fades (Switch track)."
+                }
             }
         }
     },
@@ -6495,7 +6942,8 @@
                     "elevation": "enabled/hover/focus/pressed = effect style elevation/1 (color/elevation/6, y8 b8) — hover keeps the resting shadow (no extra elevation); dragged = effect style elevation/2",
                     "surface": "color/background-surface/1",
                     "pressed": "pressed = absolute stateOverlay with interactive/pressed in LINEAR_BURN (Plus Darker), like CardOutlinedItem; dragged = effect style elevation/2 — 2026-11-24.",
-                    "resting": "resting shadow = effect style elevation/1 (color/elevation/6, y8 b8) — seed said color/elevation/2 until 2026-11-24."
+                    "resting": "resting shadow = effect style elevation/1 (color/elevation/6, y8 b8) — seed said color/elevation/2 until 2026-11-24.",
+                    "contentColor": "The shell sets no content color. Content keeps the roles of its own components; free text defaults to text/primary (secondary lines text/secondary) and free icons to text/primary."
                 },
                 "tokenRules": [
                     "color/background-surface/1",
@@ -6545,7 +6993,8 @@
                     "noOutline": "No outline stroke — filled surface uses fill contrast",
                     "elevation": "none on enabled/focus/pressed; hover color/elevation/6; dragged color/elevation/5",
                     "surface": "color/background-surface/2",
-                    "pressed": "pressed = absolute stateOverlay with interactive/pressed in LINEAR_BURN (Plus Darker), like CardOutlinedItem; dragged = effect style elevation/2 — 2026-11-24."
+                    "pressed": "pressed = absolute stateOverlay with interactive/pressed in LINEAR_BURN (Plus Darker), like CardOutlinedItem; dragged = effect style elevation/2 — 2026-11-24.",
+                    "contentColor": "The shell sets no content color. Content keeps the roles of its own components; free text defaults to text/primary (secondary lines text/secondary) and free icons to text/primary."
                 },
                 "tokenRules": [
                     "color/background-surface/2",
@@ -6592,7 +7041,8 @@
                     "spacing": "stateLayer padding/gap spacing/100",
                     "noDisabled": "No disabled on this surface — belongs to parent Card/actions",
                     "noInverse": "No appearance/inverse (intentional)",
-                    "pressedFill": "pressed = root color/background-surface/0 + interactive/pressed; stateLayer empty (manual sync)"
+                    "pressedFill": "pressed = root color/background-surface/0 + interactive/pressed; stateLayer empty (manual sync)",
+                    "contentColor": "The shell sets no content color. Content keeps the roles of its own components; free text defaults to text/primary (secondary lines text/secondary) and free icons to text/primary."
                 },
                 "tokenRules": [
                     "color/background-surface/0",
@@ -6729,7 +7179,8 @@
                     "noChevrons": "No prev/next chevron controls — dots + swipe/peek only (intentional)",
                     "demoWidth": "Shell FIXED 360 is a mobile exemplar; slot hugs slide height",
                     "stretchOnInsert": "slot stretchChildOnInsert=true",
-                    "noInverse": "No appearance/inverse on this shell (intentional)"
+                    "noInverse": "No appearance/inverse on this shell (intentional)",
+                    "motion": "Motion: page change motion/duration/base + motion/easing/ease-out-cubic. Reduced motion → jump."
                 },
                 "tokenRules": [
                     "spacing/0 (shell itemSpacing)",
@@ -6804,10 +7255,11 @@
                     "size": "lg | md | sm | xs — Figma px: 80 | 64 | 32 | 24"
                 },
                 "rules": {
-                    "sizes": "lg=80, md=64, sm=32, xs=24",
+                    "sizes": "lg=80, md=64, sm=32, xs=24 → component/loading-spinner/size/lg|md|sm|xs",
                     "xsDensity": "size=xs for compact inline density — do not replace sm in existing layouts without product intent",
                     "vsProgress": "Indeterminate only — use ProgressBar/ProgressCircle for determined progress",
-                    "ring": "ring thickness comes from the arc inner radius (not strokeWeight); indicator round caps. Tokens: track color/background-surface/3, indicator color/actions/primary."
+                    "ring": "ring thickness comes from the arc inner radius in Figma (not strokeWeight); in code strokeWidth = diameter × component/loading-spinner/ring/thickness/{size} % (lg|md 14, sm|xs 18). Indicator = a quarter arc with round caps. Tokens: track color/background-surface/3, indicator color/actions/primary.",
+                    "motion": "One cycle = motion/duration/loading-cycle (1200 ms): rotate 360° with motion/easing/linear during the first component/loading-spinner/spin/portion (67.066 %) of the cycle, then hold. Reduced motion: static arc at 0°."
                 },
                 "accessibility": "Use role=status and aria-live=polite when the spinner is the only loading announcement. Use aria-hidden=true when visible loading text already exists.",
                 "reactPackage": "@ds/react",
@@ -7022,7 +7474,10 @@
                 ],
                 "rules": {
                     "infoPrimary": "status=info uses the system feedback family on both emphases: primary → color/background-feedback-primary/system, secondary → color/background-feedback-secondary/system (Figma 2026-12-10; info family was used from 2026-11-23 to 2026-12-10).",
-                    "action": "action = Button variant=text size=sm intent=primary, label text/primary on every status/emphasis — danger included (React aligned 2026-11-24; was intent=danger on secondary danger)."
+                    "action": "action = Button variant=text size=sm intent=primary, label text/primary on every status/emphasis — danger included. Standard sm geometry: height spacing/500 (40), 48 touch target, no compact override; a Banner with action is 56 tall.",
+                    "iconSize": "Status icon box component/banner/icon/size (18), color text/primary. Icon → message gap spacing/100.",
+                    "actionGap": "Gap message → action spacing/100 (root itemSpacing). Padding spacing/100 vertical × spacing/200 horizontal; messageContent min height spacing/400.",
+                    "reflow": "The action stays on the message row at its intrinsic width; the message takes the remaining width and wraps freely (no max lines). The action label is 1 line."
                 }
             },
             "BreadcrumbItem": {
@@ -7124,15 +7579,18 @@
                 },
                 "rules": {
                     "leadingIconSizing": {
-                        "lg": "24px icon with 2px stroke",
-                        "md": "20px icon with 1.67px stroke",
-                        "sm": "16px icon with 1.33px stroke"
+                        "lg": "24px box (component/button/icon/size/lg)",
+                        "md": "20px box (component/button/icon/size/md)",
+                        "sm": "16px box (component/button/icon/size/sm)"
                     },
                     "textPrimaryIcon": "variant=text + intent=primary + disabled=false: leadingIcon (showIcon) uses text/primary across default|hover|focus|pressed|selected|loading",
-                    "loading": "spinner-only, no label, no leading icon, no trailing icon, centered spinner",
-                    "intentSecondarySparse": "intent=secondary is intentional-sparse — published mainly size=md solid (+ related states); do not invent missing lg/sm combinations",
+                    "loading": "spinner-only, no label, no leading icon, no trailing icon, centered spinner. Spinner diameter component/button/spinner/size/lg|md|sm (24 · 24 · 20), ring thickness component/loading-spinner/ring/thickness/sm (18 %), track color/background-surface/3, indicator = the label color of the variant/intent (inverse: text/on-color). A hug-width button becomes square (56 · 48 · 40); a fixed or full width keeps its width.",
+                    "intentSecondarySparse": "intent=secondary exists only for variant=solid, in sm|md|lg with the same geometry tokens as the other intents (fill color/actions/secondary, label/icon text/primary). There is no outline or text secondary: use intent=primary.",
                     "productTheme": "Mode-aware via product-theme: container/background, container/radius/sm|lg, label/color, label/font-weight, icon/color. site-loovi solid uses feedback-primary/success + text/primary; EV|app-cliente use actions/primary + text/on-color. Radii: EV sm→150 / md|lg→200; site-loovi|app-cliente → full.",
-                    "appearanceInverse": "appearance=inverse (24 variants): outline|text × sm|md|lg × default|pressed|focus (+ default disabled). Label/icon/outline stroke text/on-color (disabled text/on-color-disabled); pressed fill color/elevation/inverse-4; focus interactive/focus. Not for solid."
+                    "appearanceInverse": "appearance=inverse (24 variants): outline|text × sm|md|lg × default|pressed|focus (+ default disabled). Label/icon/outline stroke text/on-color (disabled text/on-color-disabled); pressed fill color/elevation/inverse-4; focus interactive/focus. loading: indicator text/on-color over track color/background-surface/3. No hover and no selected fill on inverse. Not for solid.",
+                    "iconSizing": "Leading and trailing icons share one box per size: component/button/icon/size/lg|md|sm (24 · 20 · 16). Stroke is the product icon library's native weight scaled with the box (app-cliente Hugeicons 1.5 at 24); the DS does not override stroke width.",
+                    "outlineTextStates": "variant=outline|text: no hover fill; pressed fill interactive/pressed and selected fill interactive/selected, applied directly (no blend, no Plus Darker). Only variant=solid uses the interactive/overlay state layer.",
+                    "touchTarget": "Minimum touch target 48 (spacing/600) centered on the painted box; the painted height stays 56 · 48 · 40."
                 },
                 "tokenRules": [
                     "product-theme component/button/container/background",
@@ -7284,9 +7742,14 @@
                     "titleThemeTypo": "small|small-centered × appearance=default × hierarchy=specific: title binds component/app-header/title/font-size|line-height|font-weight (EV|site-loovi→heading/h3 + medium; app-cliente→body/medium + regular). textStyleId cleared on those titles.",
                     "appClienteTitleCase": "app-cliente only: apply text-transform:uppercase in product UI — Figma keeps textCase=ORIGINAL (textCase is not mode-aware). Do not set UPPER on the published variants.",
                     "slotSizeSync": "After Button size sm migration: leadingSlotKeeper/trailingSlotKeeper and FIXED leadingActions/trailingActions are 40×40 (not legacy 48). trailingActions may have carried minWidth=48 — must clear when resizing.",
-                    "horizontalPad": "All published variants bind paddingLeft|paddingRight to spacing/200 (16) — unified lateral inset (replaces legacy global spacing/300 and small spacing/050 horiz).",
+                    "horizontalPad": "All published variants bind root paddingLeft|paddingRight to spacing/200 (16). headingContent has no horizontal padding of its own (spacing/0) in medium|large, default and inverse: the title starts 16 from the edge, aligned with the leading action.",
                     "trailingActions": "hierarchy=specific: trailingActions is horizontal auto-layout (gap spacing/0, hug, minWidth spacing/500) — search then bell side by side, never overlapped (2026-11-23).",
-                    "centeredTitle": "layout=small-centered: title is centered on the full header width. Figma balances leadingActions to the trailing width (super-app 88) and all small-centered variants are 390 wide; code centers the title independently of the side slots."
+                    "centeredTitle": "layout=small-centered: title is centered on the full header width. Figma balances leadingActions to the trailing width (super-app 88) and all small-centered variants are 390 wide; code centers the title independently of the side slots.",
+                    "scrollUnder": "The header stays flat when content scrolls under it: no shadow, elevation or divider.",
+                    "inversePressed": "appearance=inverse: pressed action fill color/elevation/inverse-4 (same as Button inverse).",
+                    "leadingActionInverse": "appearance=inverse: the leading action has no fill; component/app-header/leading-action/background applies to appearance=default only.",
+                    "statusBar": "Status bar icons follow the header fill: appearance=default → dark icons; appearance=inverse → light icons.",
+                    "titleThemeScope": "Themed title tokens (component/app-header/title/*) and the app-cliente uppercase apply only to small|small-centered × default × specific. inverse and super-app titles stay heading/h3/medium without uppercase — intentional."
                 },
                 "tokenRules": [
                     "app-cliente: text-transform uppercase in implementation (Figma textCase ORIGINAL)",
@@ -7739,7 +8202,8 @@
                     "disabled": "disabled variants exist only with expanded=false",
                     "slot": "slot is the only scalable content area and maps to children in React",
                     "legacyRemote": "divider/border bound to local color/border/2 (was remote Color/Border/2 until 2026-11-24).",
-                    "summary": "summary (when showSummary) is visible in both collapsed and expanded states — Figma; React aligned 2026-11-24 (was hidden when expanded)."
+                    "summary": "summary (when showSummary) is visible in both collapsed and expanded states — Figma; React aligned 2026-11-24 (was hidden when expanded).",
+                    "motion": "Motion: expand/collapse with motion/duration/base + motion/easing/ease-in-out; chevron swaps icon (no rotation). Reduced motion → instant."
                 },
                 "accessibility": "The trigger must behave as a button, support Enter and Space, expose aria-expanded and reference the panel with aria-controls.",
                 "reactPackage": "@ds/react",
@@ -7957,14 +8421,15 @@
                     "emphasis": "secondary (default) | primary"
                 },
                 "rules": {
-                    "disabled": "disabled is state=disabled only; never intent=disabled. Disabled exemplars exist for intent=system (matches ChipClickable pattern).",
+                    "disabled": "disabled is state=disabled only; never intent=disabled. It applies to every intent (outline and brand included): fill color/border/2, no stroke, label/icon text/secondary. Figma shows the system exemplars.",
                     "nonInteractive": "ChipTag must not receive focus or onClick; use ChipClickable for interaction.",
                     "canonicalSet": "Use component set 3653:23220 only; legacy 3291:690 is orphan and must not be nested in product components.",
                     "softLeadingIcon": "emphasis=secondary may omit leadingIcon from the instance tree — use emphasis=primary when an icon is required.",
                     "brandIntent": "intent=brand uses color/background-surface/brand-strong + text/on-color (4.52:1); not a feedback status. Sparse primary/default only.",
                     "defaultEmphasis": "Default emphasis = secondary (soft) in Figma (top-left variant), React and Flutter since 2026-11-23 — emphasis=primary (strong) is opt-in. Keeps Escritório Virtual chips unchanged.",
                     "iconSize": "leadingIcon and avatar width/height bound to spacing tokens: sm 20 (spacing/250), md icon 32 (spacing/400) · avatar 24 (spacing/300).",
-                    "height": "size=sm 24 · size=md 40 (React aligned from 32 on 2026-11-23; affects Escritório Virtual md chips)."
+                    "height": "size=sm 24 · size=md 40 (React aligned from 32 on 2026-11-23; affects Escritório Virtual md chips).",
+                    "labelOverflow": "Label is 1 line with ellipsis; it truncates only when the parent constrains the width (width=fill or a bounded parent)."
                 },
                 "tokenRules": [
                     "emphasis=primary uses color/background-feedback-primary/{status}; emphasis=secondary uses color/background-feedback-secondary/{status} (info→teal-2, system→azure-2); content text/primary on both.",
@@ -8005,7 +8470,8 @@
                 },
                 "rules": {
                     "nonInteractive": "DividerHorizontal does not receive focus and does not have onClick.",
-                    "label": "label is used only with variant=with-subhead; contextual text, not an interactive control."
+                    "label": "label is used only with variant=with-subhead; contextual text, not an interactive control.",
+                    "inset": "variant=inset: spacing/250 at the start only. variant=middle-inset: spacing/250 at start and end. variant=full-width: none."
                 },
                 "tokenRules": [
                     "color/border/2 for dividerLine stroke",
@@ -8032,7 +8498,8 @@
                 },
                 "rules": {
                     "nonInteractive": "DividerVertical must not receive focus or onClick.",
-                    "noSubhead": "Unlike DividerHorizontal, DividerVertical has no with-subhead variant."
+                    "noSubhead": "Unlike DividerHorizontal, DividerVertical has no with-subhead variant.",
+                    "inset": "variant=inset: spacing/200 at the top (start) only. variant=middle-inset: spacing/200 at top and bottom. variant=full-width: none. Line color/border/2 at border/width/012."
                 },
                 "tokenRules": [
                     "color/border/2 for dividerLine stroke",
@@ -8539,11 +9006,13 @@
                     "errorTrailingA11y": "state=error always shows trailingIconError (alert-circle-outline) regardless of trailingIcon",
                     "contentModes": "value=input+float label; placeholder=placeholder+float label; label=resting empty label only",
                     "errorPattern": "error uses danger border/label; trailingIconError + optional showSupportingText",
-                    "hoverBorder": "state=hover field stroke uses color/border-feedback/primary",
+                    "hoverBorder": "state=hover (pointer only) field stroke color/border-feedback/primary at border/width/012 (1 px). Touch devices never show hover.",
                     "vsSearchSelect": "Do not use as Textarea, InputSelect, InputNumber, InputPassword, Input Search, Select, Checkbox or PaginationSelectInput",
                     "labelRequired": "Prefer explicit label — do not rely on placeholder alone",
                     "productTheme": "Field corner radius binds component/input/field/radius — EV→border/radius/200; site-loovi|app-cliente→border/radius/full. Do not hardcode radius/200 on the outlined container.",
-                    "reactFieldFrame": "React FieldFrame (shared by Input, InputPassword, InputSelect, InputNumber, InputTextArea, InputDatePicker, Autocomplete): the outlined stroke sits on the field top edge with the floating label centered on it (fieldset pulled up by half the legend line-height; legend/label metrics pinned against global CSS resets such as Bootstrap reboot). Field padding-x spacing/300 (24); floating + resting label aligned with the value (24, or 52 with leadingIcon); supporting row 4px below (spacing/050) with padding-x spacing/200 (16) — Figma. Fixed 2026-11-24 (label looked detached from the field in Escritório Virtual)."
+                    "reactFieldFrame": "React FieldFrame (shared by Input, InputPassword, InputSelect, InputNumber, InputTextArea, InputDatePicker, Autocomplete): the outlined stroke sits on the field top edge with the floating label centered on it (fieldset pulled up by half the legend line-height; legend/label metrics pinned against global CSS resets such as Bootstrap reboot). Field padding-x spacing/300 (24); floating + resting label aligned with the value (24, or 52 with leadingIcon); supporting row 4px below (spacing/050) with padding-x spacing/200 (16) — Figma. Fixed 2026-11-24 (label looked detached from the field in Escritório Virtual).",
+                    "valueOverflow": "Single-line value: long text scrolls horizontally inside the field, focused or not (no ellipsis). The floating label is 1 line with ellipsis.",
+                    "transitions": "State changes (stroke, colors, label float) are instant — no animation."
                 },
                 "tokenRules": [
                     "default: color/background-surface/0; color/border/1; text/primary|secondary|placeholder|brand",
@@ -8824,7 +9293,8 @@
                     "disabledNoFill": "appearance=default disabled has no field fill; inverse field always transparent",
                     "vsInputNumberSelect": "Do not use as Input, InputNumber, InputSelect, SearchBar or Autocomplete",
                     "reactFieldFrame": "React FieldFrame (shared by Input, InputPassword, InputSelect, InputNumber, InputTextArea, InputDatePicker, Autocomplete): the outlined stroke sits on the field top edge with the floating label centered on it (fieldset pulled up by half the legend line-height; legend/label metrics pinned against global CSS resets such as Bootstrap reboot). Field padding-x spacing/300 (24); floating + resting label aligned with the value (24, or 52 with leadingIcon); supporting row 4px below (spacing/050) with padding-x spacing/200 (16) — Figma. Fixed 2026-11-24 (label looked detached from the field in Escritório Virtual).",
-                    "fieldRadius": "Field corner radius binds component/input/field/radius (EV→200; site-loovi|app-cliente→full), like Input. The nested visibilityAction Button keeps component/button/container/radius/sm."
+                    "fieldRadius": "Field corner radius binds component/input/field/radius (EV→200; site-loovi|app-cliente→full), like Input. The nested visibilityAction Button keeps component/button/container/radius/sm.",
+                    "eyeButton": "Eye toggle = Button variant=text size=sm icon-only: icon component/button/icon/size/sm (16), paint height spacing/500 (40), padding spacing/200 × spacing/100, radius component/button/container/radius/sm, touch target 48."
                 },
                 "tokenRules": [
                     "default: color/background-surface/0, color/border/1, text/primary|secondary|placeholder|brand",
@@ -9884,7 +10354,8 @@
                     "vsLegacy": "Do not use List Action dropdown legacy",
                     "vsStandalone": "Do not use as page list, select field, tooltip, modal, drawer or button",
                     "triggerExternal": "trigger/aria-expanded live outside this component",
-                    "productTheme": "Shell corner radius binds product-theme component/list-action/container/radius — EV→border/radius/200; site-loovi|app-cliente→border/radius/500. Do not hardcode radius/200 on the menu surface."
+                    "productTheme": "Shell corner radius binds product-theme component/list-action/container/radius — EV→border/radius/200; site-loovi|app-cliente→border/radius/500. Do not hardcode radius/200 on the menu surface.",
+                    "motion": "Motion: open/close fade motion/duration/fast + motion/easing/ease-out. Reduced motion → instant."
                 },
                 "tokenRules": [
                     "color/background-surface/0 for menu surface",
@@ -9957,7 +10428,7 @@
                     "internalOnly": "Use only inside ListItem as stateLayer",
                     "focusRing": "absolute STRETCH; visible only on state=focus",
                     "focusRingOnly": "state=focus has no wash fill — ring only",
-                    "pressedRippleLocal": "pressedRipple uses interactive/overlay — no remote State Layers tokens",
+                    "pressedRippleLocal": "No ripple: pressed feedback is the interactive/pressed wash only. The pressedRipple layer (interactive/overlay) is a Figma construction aid and is not drawn in code.",
                     "draggedElevation": "state=dragged uses local elevation/1 — no remote M3 elevation",
                     "vsProduct": "Do not expose as Button, Card, Chip or standalone surface"
                 },
@@ -10771,7 +11242,8 @@
                     "icons": "structural by checked: x-outline unchecked, check-outline checked; DS Icons — Escritório Virtual icons only; showIcon applies to size=md only",
                     "states": "Only default|focus|disabled published — no hover",
                     "showIconMdOnly": "size=sm does not publish an icon layer",
-                    "usage": "Do not use as Checkbox, RadioButton, Button, Chip, ToggleGroup or navigation item"
+                    "usage": "Do not use as Checkbox, RadioButton, Button, Chip, ToggleGroup or navigation item",
+                    "motion": "Motion: thumb position motion/duration/fast + motion/easing/ease-out; track/thumb colors motion/duration/fast + motion/easing/linear. Reduced motion → instant."
                 },
                 "tokenRules": [
                     "color/actions/primary for checked track and checked icon stroke",
@@ -10920,7 +11392,8 @@
                     "intentionalSparse": "appearance=inverse published only for platform=mobile — not for platform=web",
                     "selectionDemo": "Demo shows tabItem01 as selected; product selection via nested TabItem.state",
                     "usage": "Do not use as single TabItem, segmented control, nav bar, chip group, breadcrumb or button group",
-                    "legacyRemote": "appearance=inverse surface bound to local color/background-surface/inverse-2 (was remote Color/Background Surface/Inverse 2 until 2026-11-24)."
+                    "legacyRemote": "appearance=inverse surface bound to local color/background-surface/inverse-2 (was remote Color/Background Surface/Inverse 2 until 2026-11-24).",
+                    "motion": "Motion: scroll the selected tab into view with motion/duration/base + motion/easing/ease-out; the indicator switches instantly. Reduced motion → instant."
                 },
                 "tokenRules": [
                     "spacing/050 | 100 | 150 | 200 on the wrapper",
@@ -10959,7 +11432,8 @@
                     "composition": "Compose only local TabItem variant=secondary (tabItem01–tabItem0N)",
                     "noAppearance": "No appearance axis — TabItem secondary does not publish inverse; inverse combinations are intentionally absent",
                     "selectionDemo": "Demo shows tabItem01 as selected; product selection via nested TabItem.state",
-                    "usage": "Do not use as standalone TabItem, SegmentedControl, ButtonGroup, NavigationBar or primary page navigation (use TabsPrimary)"
+                    "usage": "Do not use as standalone TabItem, SegmentedControl, ButtonGroup, NavigationBar or primary page navigation (use TabsPrimary)",
+                    "motion": "Motion: scroll the selected tab into view with motion/duration/base + motion/easing/ease-out; the indicator switches instantly. Reduced motion → instant."
                 },
                 "tokenRules": [
                     "spacing/0 | 050 | 100 | 150 | 200 on the wrapper",
@@ -12287,7 +12761,7 @@
                 },
                 "rules": {
                     "vsRadioButton": "Use RadioButtonCard for full-width tappable card/row choices with optional description; use RadioButton for compact non-card text+description options",
-                    "hoverStateLayer": "state=hover: absolute stateLayer fill interactive/hover over shell (clipsContent true); radius matches border/radius/400",
+                    "hoverStateLayer": "state=hover (pointer only): absolute stateLayer fill interactive/hover over shell (clipsContent true); radius matches border/radius/400. Touch devices never show hover.",
                     "checkedVisual": "checked=true: shell surface/1 + border-feedback/primary; radioControl actions/primary @ border/width/050",
                     "uncheckedVisual": "checked=false: shell surface/0 + border/1; radioControl border/1 @ border/width/025 (focus unchecked radio uses border/1 since 2026-11-24)",
                     "disabledAlign": "disabled+checked radioControl = RadioButton disabled+checked control: text/placeholder at border/width/050 (fixed 2026-11-24; was border/2 @ 025, identical to unchecked).",
@@ -12295,7 +12769,10 @@
                     "usage": "Do not use as Checkbox, Chip, ListItem alone, or Toast",
                     "grouping": "Related options belong in a RadioGroup (role=radiogroup)",
                     "descriptionParity": "Mirrors RadioButton helper text: description TEXT + showDescription BOOLEAN; body/small/regular; text/secondary (placeholder when disabled); labelContent gap spacing/050",
-                    "composition": "radioControl (20, counterAxisAlign MIN/top) + labelContent (label + description); hover prepends absolute stateLayer"
+                    "composition": "radioControl (20, counterAxisAlign MIN/top) + labelContent (label + description); hover prepends absolute stateLayer",
+                    "disabledFill": "disabled keeps the checked/unchecked fill (color/background-surface/1 | /0); stroke color/border/2; texts text/placeholder.",
+                    "noPressed": "No pressed state: a tap selects immediately.",
+                    "transitions": "State changes are instant — no animation."
                 },
                 "tokenRules": [
                     "color/background-surface/0 | color/background-surface/1",
@@ -12489,6 +12966,7 @@
             }
         },
         "recentUpdates": [
+            "Tokens + rules + Figma: closes the open component gaps of the app-cliente batch 1. New product-theme FLOAT tokens (same alias in every mode): component/button/icon/size/lg|md|sm (24 · 20 · 16), component/button/spinner/size/lg|md|sm (24 · 24 · 20), component/loading-spinner/size/lg|md|sm|xs, /ring/thickness/* (14 · 14 · 18 · 18 %), /spin/portion (67.066 %), component/banner/icon/size (18). New foundation motion/*: duration fast 150 · base 200 · loading-cycle 1200 ms; easing ease-out · ease-in-out · ease-out-cubic · linear. Figma: Button md trailing icon 24 → 20 (icons bound to the size tokens); Banner action back to the standard Button sm (40, Banner with action 56); AppHeader medium|large default title inset 32 → 16 (headingContent spacing/0, like inverse). Explicit rules for Button (icons, loading, secondary solid-only, inverse, outline/text states, touch target), Card shells, ListItem state layer, LoadingSpinner, Input, InputPassword, Banner, ChipTag, Dividers, RadioButtonCard, AppHeader and motion on Accordion/TabsPrimary/TabsSecondary/Switch/ListActionDropdown/Carousel. Flutter: DividerVertical widget.",
             "Tokens + Figma: new semantic FLOAT variables interactive/overlay-opacity/hover|selected|pressed (8 · 12 · 16 %, scope OPACITY) — the code state-layer opacities of saturated fills (Button solid) are now published tokens instead of numbers fixed in code. Exported in foundation.resolved.json (opacity group, % + alpha), tokens.css and loovi_tokens (LooviOpacity); Flutter LooviStateLayer reads them. No visual change.",
             "Docs + Figma: seed contradictions closed against Figma — Button outline/text success|danger label = text/{status}; CardElevatedItem resting and hover = effects/elevation/1 (was color/elevation/2 · /6), dragged elevation/2; ListItem contentRow padding 8 (1-/2-line) and 12 (3-line), trailingSlot gap bound to spacing/100 (was raw 10), divider instance back to 1px (was 2); Input icons text/primary on every state; InputPassword radius = component/input/field/radius; AppHeader profileMenu has no border; LoadingSpinner Flutter indicator uses color/actions/primary (same value).",
             "Docs: VerificationCodeInput(Item) focus ring documented as color/elevation/focus (kebab-case); effects/effect/focus inner band color synced with Figma (#FCFCFE, was #FFFFFF in the seed) — used by Button and NavigationBarItem keyboard focus.",

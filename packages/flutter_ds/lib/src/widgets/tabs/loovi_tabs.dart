@@ -256,11 +256,13 @@ class _LooviTabListState extends State<_LooviTabList> {
     final ctx = _keys[i].currentContext;
     if (ctx == null || Scrollable.maybeOf(ctx) == null) return;
     final reduced = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final t = LooviTokens.of(context);
     Scrollable.ensureVisible(
       ctx,
       alignment: 0.5,
-      duration: animate && !reduced ? const Duration(milliseconds: 200) : Duration.zero,
-      curve: Curves.easeOut,
+      // Seed rules.motion: motion/duration/base + motion/easing/ease-out.
+      duration: animate && !reduced ? t.duration.base : Duration.zero,
+      curve: t.easing.easeOut,
     );
   }
 

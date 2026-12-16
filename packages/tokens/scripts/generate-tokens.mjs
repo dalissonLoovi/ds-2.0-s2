@@ -175,6 +175,16 @@ function main() {
   if (tokens.font?.family) {
     walkLeafValues(tokens.font.family, 'font/family', flat, 'font-family');
   }
+  for (const [k, v] of Object.entries(tokens.motion?.duration || {})) {
+    if (k.startsWith('$')) continue;
+    const p = `motion/duration/${k}`;
+    flat.push({ path: p, cssVar: toCssVar(p), value: `${v.$value}ms`, type: 'duration' });
+  }
+  for (const [k, v] of Object.entries(tokens.motion?.easing || {})) {
+    if (k.startsWith('$')) continue;
+    const p = `motion/easing/${k}`;
+    flat.push({ path: p, cssVar: toCssVar(p), value: `cubic-bezier(${v.$value.join(', ')})`, type: 'easing' });
+  }
   if (tokens['font-weight']) {
     walkLeafValues(tokens['font-weight'], 'font-weight', flat, 'font-weight');
   }

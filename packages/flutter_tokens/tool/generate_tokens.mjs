@@ -133,6 +133,8 @@ const groups = {
   radius: leaves(T.border?.radius, 'border/radius'),
   borderWidth: leaves(T.border?.width, 'border/width'),
   breakpoint: leaves(T.breakpoint, 'breakpoint'),
+  duration: leaves(T.motion?.duration, 'motion/duration'),
+  easing: leaves(T.motion?.easing, 'motion/easing'),
 };
 const strip = (p, prefix) => p.slice(prefix.length + 1);
 
@@ -271,6 +273,10 @@ emitValueClass('LooviBorderWidth', 'Border widths in logical px (`border/width/*
   groups.borderWidth.map((e) => ({ ...e, id: camel(strip(e.path, 'border/width')) })), 'double', num);
 emitValueClass('LooviOpacity', 'State-layer opacities as alpha 0–1 (`interactive/overlay-opacity/*`, Figma stores %).',
   groups.opacity.map((e) => ({ ...e, id: camel(strip(e.path, 'interactive/overlay-opacity')) })), 'double', (v) => num(v / 100));
+emitValueClass('LooviDurations', 'Motion durations (`motion/duration/*`). Under reduced motion use Duration.zero.',
+  groups.duration.map((e) => ({ ...e, id: camel(strip(e.path, 'motion/duration')) })), 'Duration', (v) => `Duration(milliseconds: ${v})`);
+emitValueClass('LooviEasings', 'Motion easings (`motion/easing/*`) as cubic-bezier curves.',
+  groups.easing.map((e) => ({ ...e, id: camel(strip(e.path, 'motion/easing')) })), 'Curve', (v) => `Cubic(${v.map(num).join(', ')})`);
 emitValueClass('LooviBreakpoints', 'Breakpoints in logical px (`breakpoint/*`). Not emitted in tokens.css yet.',
   groups.breakpoint.map((e) => ({ ...e, id: camel(strip(e.path, 'breakpoint')) })), 'double', num);
 
@@ -472,6 +478,7 @@ const foundation = {
     dimension: 'px / dp (9999 = full / pill)',
     typography: 'px; lineHeight in px; fontWeight CSS number; letterSpacing in px',
     opacity: 'value in % (as in Figma) + alpha 0–1',
+    motion: 'duration in ms; easing as cubic-bezier [x1, y1, x2, y2]; reduced motion → every duration 0',
     effects: 'Figma layers: blur radius, offset, spread in px; inner = INNER_SHADOW',
   },
   note: 'Semantic tokens (color, text, feedback, interactive) are what components use. primitive-colors is the raw palette — never bind components to it.',
@@ -484,6 +491,10 @@ const foundation = {
   borderWidth: byPath(groups.borderWidth, dimOut),
   breakpoint: byPath(groups.breakpoint, dimOut),
   opacity: byPath(groups.opacity, (v) => ({ value: v, alpha: Math.round(v) / 100 })),
+  motion: {
+    ...byPath(groups.duration, (v) => ({ value: v, unit: 'ms' })),
+    ...byPath(groups.easing, (v) => ({ cubicBezier: v })),
+  },
   typography: Object.fromEntries(
     typo.map((t) => [
       `typography/${t.path}`,

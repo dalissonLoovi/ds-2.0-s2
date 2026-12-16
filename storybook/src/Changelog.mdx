@@ -12,7 +12,7 @@ The lists below are truncated for readability. Full history lives in `design-sys
 
 ## Recent updates
 
-_Showing 20 of 295._
+_Showing 20 of 296._
 
 - **update:** 
 - **update:** 
@@ -37,10 +37,11 @@ _Showing 20 of 295._
 
 ## History
 
-_Showing 40 of 292, grouped by date._
+_Showing 40 of 293, grouped by date._
 
 ### 2026-12-16
 
+- **tokens:** Tokens + rules + Figma: closes the open component gaps of the app-cliente batch 1. New product-theme FLOAT tokens (same alias in every mode): component/button/icon/size/lg|md|sm (24 · 20 · 16), component/button/spinner/size/lg|md|sm (24 · 24 · 20), component/loading-spinner/size/lg|md|sm|xs, /ring/thickness/* (14 · 14 · 18 · 18 %), /spin/portion (67.066 %), component/banner/icon/size (18). New foundation motion/*: duration fast 150 · base 200 · loading-cycle 1200 ms; easing ease-out · ease-in-out · ease-out-cubic · linear. Figma: Button md trailing icon 24 → 20 (icons bound to the size tokens); Banner action back to the standard Button sm (40, Banner with action 56); AppHeader medium|large default title inset 32 → 16 (headingContent spacing/0, like inverse). Explicit rules for Button (icons, loading, secondary solid-only, inverse, outline/text states, touch target), Card shells, ListItem state layer, LoadingSpinner, Input, InputPassword, Banner, ChipTag, Dividers, RadioButtonCard, AppHeader and motion on Accordion/TabsPrimary/TabsSecondary/Switch/ListActionDropdown/Carousel. Flutter: DividerVertical widget.
 - **tokens:** Tokens + Figma: new semantic FLOAT variables interactive/overlay-opacity/hover|selected|pressed (8 · 12 · 16 %, scope OPACITY) — the code state-layer opacities of saturated fills (Button solid) are now published tokens instead of numbers fixed in code. Exported in foundation.resolved.json (opacity group, % + alpha), tokens.css and loovi_tokens (LooviOpacity); Flutter LooviStateLayer reads them. No visual change.
 
 ### 2026-12-15
@@ -122,7 +123,3 @@ _Showing 40 of 292, grouped by date._
 ### 2026-08-27
 
 - **storybook-loadingspinner-size-xs:** LoadingSpinner: add size=xs (24px) with proportional stroke (~0.3); Figma + seed + React size map; dense UI density for inline fields/list trailing.
-
-### 2026-08-26
-
-- **storybook-input-visual-react-audit:** Input visual audit apply: FieldFrame outlined shell (floating label + cutout, h=56, content modes, error icon always, state/appearance tokens, product-theme radius vars); propagated to InputSelect/Number/Password/TextArea/DatePicker/Autocomplete; Storybook product-theme toolbar.

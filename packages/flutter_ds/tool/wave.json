@@ -110,5 +110,8 @@
     "SliderLeftRail",
     "SliderRightRail",
     "SliderSkeletonItem"
+  ],
+  "6": [
+    "DividerVertical"
   ]
 }

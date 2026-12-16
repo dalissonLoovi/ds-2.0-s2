@@ -143,7 +143,9 @@ class LooviCarouselState extends State<LooviCarousel> {
       _controller.jumpTo(offset);
       return;
     }
-    await _controller.animateTo(offset, duration: kThemeAnimationDuration, curve: Curves.easeOutCubic);
+    final t = LooviTokens.of(context);
+    // Seed rules.motion: motion/duration/base + motion/easing/ease-out-cubic.
+    await _controller.animateTo(offset, duration: t.duration.base, curve: t.easing.easeOutCubic);
   }
 
   void _syncPosition() {

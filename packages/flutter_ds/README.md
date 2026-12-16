@@ -28,7 +28,7 @@ dependencies:
     git:
       url: https://github.com/dalissonLoovi/ds-2.0-s2
       path: packages/flutter_ds
-      ref: flutter-v0.1.10
+      ref: flutter-v0.1.11
 ```
 
 Depois: `flutter pub get`. Não é preciso declarar `loovi_tokens`; ele vem junto.
@@ -100,6 +100,7 @@ Ficam com o app:
 
 | Tag | Data | Conteúdo |
 | --- | --- | --- |
+| `flutter-v0.1.11` | 2026-12-16 | Lacunas do tema App do Cliente fechadas: tokens de componente (`component/button/icon/size/*`, `component/button/spinner/size/*`, `component/loading-spinner/*`, `component/banner/icon/size`) e de movimento (`motion/duration/*`, `motion/easing/*`, em `LooviTokens.duration`/`easing`); widgets leem os tokens. Novo `LooviDividerVertical`. Mudança visual: ícone direito do botão md 24 → 20; Banner com ação 48 → 56; título do AppHeader medium/large recua 16 (era 32). |
 | `flutter-v0.1.10` | 2026-12-16 | Novos tokens `interactive/overlay-opacity/hover|selected|pressed` (8 · 12 · 16 %) em `LooviTokens.opacity` e no `foundation.resolved.json`; a camada de estado do botão sólido lê os tokens em vez de números fixos. Sem mudança visual. |
 | `flutter-v0.1.9` | 2026-12-15 | `LooviLoadingSpinner`: indicador lê `color/actions/primary`, como no Figma (antes `border-feedback/primary`, mesmo valor). Seed: contradições com o Figma corrigidas (Button, CardElevatedItem, ListItem, Input, InputPassword, AppHeader). |
 | `flutter-v0.1.8` | 2026-12-15 | `effects/effect/focus` (faixa interna de foco do Button e do NavigationBarItem) em `#FCFCFE`, como no Figma (antes `#FFFFFF`). |

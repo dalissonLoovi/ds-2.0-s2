@@ -59,10 +59,10 @@ void main() {
   });
 
   test('ring thickness matches the Figma geometry', () {
-    expect(80 * LooviLoadingSpinner.strokeFactorFor(LooviLoadingSpinnerSize.lg), closeTo(11.2, 0.001));
-    expect(64 * LooviLoadingSpinner.strokeFactorFor(LooviLoadingSpinnerSize.md), closeTo(8.96, 0.001));
-    expect(32 * LooviLoadingSpinner.strokeFactorFor(LooviLoadingSpinnerSize.sm), closeTo(5.76, 0.001));
-    expect(24 * LooviLoadingSpinner.strokeFactorFor(LooviLoadingSpinnerSize.xs), closeTo(4.32, 0.001));
+    expect(80 * LooviLoadingSpinner.strokeFactorFor(_t, LooviLoadingSpinnerSize.lg), closeTo(11.2, 0.001));
+    expect(64 * LooviLoadingSpinner.strokeFactorFor(_t, LooviLoadingSpinnerSize.md), closeTo(8.96, 0.001));
+    expect(32 * LooviLoadingSpinner.strokeFactorFor(_t, LooviLoadingSpinnerSize.sm), closeTo(5.76, 0.001));
+    expect(24 * LooviLoadingSpinner.strokeFactorFor(_t, LooviLoadingSpinnerSize.xs), closeTo(4.32, 0.001));
   });
 
   testWidgets('dimension overrides the box (resized instances)', (tester) async {

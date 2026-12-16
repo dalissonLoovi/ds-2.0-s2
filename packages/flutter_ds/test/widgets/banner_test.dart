@@ -98,13 +98,21 @@ void main() {
     }
   }
 
-  testWidgets('layout: height 48, padding-x spacing/200, gaps spacing/100', (tester) async {
+  testWidgets('layout: without action the banner is 48 tall', (tester) async {
+    await pumpLoovi(tester, const LooviBanner(message: 'Pagamento confirmado'));
+    expect(tester.getRect(find.byType(LooviBanner)).height, _t.spacing.s600);
+  });
+
+  testWidgets('layout: with action 56 (Button sm 40 + spacing/100 × 2), padding-x spacing/200, gaps spacing/100', (tester) async {
     await pumpLoovi(
       tester,
       LooviBanner(message: 'Pagamento confirmado', showAction: true, actionLabel: 'Ver recibo', onAction: () {}),
     );
     final root = tester.getRect(find.byType(LooviBanner));
-    expect(root.height, _t.spacing.s600);
+    expect(root.height, _t.spacing.s700);
+    final paint = tester.getRect(find.descendant(of: find.byType(LooviButton), matching: find.byType(DecoratedBox)).first);
+    expect(paint.height, _t.spacing.s500);
+    expect(paint.top - root.top, _t.spacing.s100);
     final icon = tester.getRect(find.byType(LooviIcon));
     expect(icon.left - root.left, _t.spacing.s200);
     expect(tester.getRect(find.text('Pagamento confirmado')).left - icon.right, _t.spacing.s100);
@@ -183,7 +191,7 @@ void main() {
   });
 
   testWidgets('golden: status matrix', (tester) async {
-    await pumpGolden(tester, const BannerStatusMatrix(), height: 530);
+    await pumpGolden(tester, const BannerStatusMatrix(), height: 600);
     await expectLater(find.byType(BannerStatusMatrix), matchesGoldenFile('../goldens/banner_status.png'));
   });
 }

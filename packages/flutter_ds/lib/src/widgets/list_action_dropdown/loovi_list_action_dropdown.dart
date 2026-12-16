@@ -175,6 +175,7 @@ Future<T?> showLooviListActionDropdown<T>({
       width: width,
       barrierLabel: barrierLabel,
       capturedThemes: InheritedTheme.capture(from: context, to: navigator.context),
+      tokens: LooviTokens.of(context),
     ),
   );
 }
@@ -186,12 +187,16 @@ class _LooviListActionDropdownRoute<T> extends PopupRoute<T> {
     required this.width,
     required this.barrierLabel,
     required this.capturedThemes,
+    required this.tokens,
   });
 
   final Rect anchor;
   final WidgetBuilder builder;
   final double? width;
   final CapturedThemes capturedThemes;
+
+  /// Tokens of the opener (motion is read before the route has a context).
+  final LooviTokens tokens;
 
   @override
   final String barrierLabel;
@@ -203,7 +208,7 @@ class _LooviListActionDropdownRoute<T> extends PopupRoute<T> {
   bool get barrierDismissible => true;
 
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 150);
+  Duration get transitionDuration => tokens.duration.fast; // seed rules.motion
 
   @override
   Widget buildPage(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation) {
@@ -235,7 +240,7 @@ class _LooviListActionDropdownRoute<T> extends PopupRoute<T> {
     Widget child,
   ) {
     if (MediaQuery.disableAnimationsOf(context)) return child;
-    return FadeTransition(opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut), child: child);
+    return FadeTransition(opacity: CurvedAnimation(parent: animation, curve: tokens.easing.easeOut), child: child);
   }
 }
 

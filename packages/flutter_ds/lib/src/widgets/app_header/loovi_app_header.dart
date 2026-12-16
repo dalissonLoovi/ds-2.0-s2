@@ -38,8 +38,8 @@ enum LooviAppHeaderHierarchy { global, specific, superApp }
 ///   smallCentered centers the title on the full width: both sides reserve
 ///   the wider slot width (e.g. 88 on superApp), independent of what they show.
 /// - medium|large (specific): headerControls (pt `spacing/100`, px
-///   `spacing/050`, SPACE_BETWEEN, 40 keepers) above headingContent (px
-///   `spacing/200`); root px `spacing/200`, gap `spacing/100`, pb `spacing/150`.
+///   `spacing/050`, SPACE_BETWEEN, 40 keepers) above headingContent (no px of
+///   its own, seed `rules.horizontalPad`); root px `spacing/200`, gap `spacing/100`, pb `spacing/150`.
 /// - title: local TextHeader (small → `heading/h3/medium`, medium →
 ///   `heading/h2/medium`, large → `heading/h1/medium`; description
 ///   `body/small|medium|large/regular`). On small|smallCentered × standard ×
@@ -405,11 +405,9 @@ class LooviAppHeader extends StatelessWidget {
               ),
               if (showLabel) ...[
                 SizedBox(height: t.spacing.s100),
-                // headingContent px 16 (frame: medium raw padding, large `px-[16px]`).
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: t.spacing.s200),
-                  child: _titleBlock(t, size, center: false),
-                ),
+                // headingContent has no horizontal padding (seed rules.horizontalPad):
+                // the title starts at the root inset, spacing/200 from the edge.
+                _titleBlock(t, size, center: false),
               ],
             ],
           ),

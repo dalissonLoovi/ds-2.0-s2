@@ -6,6 +6,7 @@ import 'avatar_use_cases.dart';
 import 'badge_use_cases.dart';
 import 'banner_use_cases.dart';
 import 'divider_horizontal_use_cases.dart';
+import 'divider_vertical_use_cases.dart';
 import 'loading_spinner_use_cases.dart';
 import 'offer_product_card_use_cases.dart';
 import 'quick_access_tile_use_cases.dart';
@@ -123,6 +124,7 @@ WidgetbookFolder componentsFolder() => WidgetbookFolder(
         looviBadgeComponent(),
         looviAvatarComponent(),
         looviDividerHorizontalComponent(),
+        looviDividerVerticalComponent(),
         looviTabItemComponent(),
         looviTabsPrimaryComponent(),
         looviTabsSecondaryComponent(),

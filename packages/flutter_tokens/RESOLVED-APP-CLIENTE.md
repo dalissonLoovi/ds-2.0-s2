@@ -1,6 +1,6 @@
 # loovi_tokens — mode `app-cliente` resolvido
 
-> Gerado por `tool/generate_tokens.mjs` a partir do seed (revision `2026-12-16-overlay-opacity-tokens`). Não editar à mão.
+> Gerado por `tool/generate_tokens.mjs` a partir do seed (revision `2026-12-16-component-gaps-motion`). Não editar à mão.
 
 | Path | Alias (seed) | Cadeia | Valor final | Unidade | Dart |
 | --- | --- | --- | --- | --- | --- |
@@ -18,6 +18,12 @@
 | `component/button/label/color` | `text/on-color` | text/on-color | `0xFFFFFFFF` (#FFFFFF) | cor ARGB | `tokens.component.button.labelColor` |
 | `component/button/label/font-weight` | `font-weight/medium` | font-weight/medium | Medium (500) | FontWeight | `tokens.component.button.labelFontWeight` |
 | `component/button/icon/color` | `text/on-color` | text/on-color | `0xFFFFFFFF` (#FFFFFF) | cor ARGB | `tokens.component.button.iconColor` |
+| `component/button/icon/size/lg` | `spacing/300` | spacing/300 | 24 | dp | `tokens.component.button.iconSizeLg` |
+| `component/button/icon/size/md` | `spacing/250` | spacing/250 | 20 | dp | `tokens.component.button.iconSizeMd` |
+| `component/button/icon/size/sm` | `spacing/200` | spacing/200 | 16 | dp | `tokens.component.button.iconSizeSm` |
+| `component/button/spinner/size/lg` | `spacing/300` | spacing/300 | 24 | dp | `tokens.component.button.spinnerSizeLg` |
+| `component/button/spinner/size/md` | `spacing/300` | spacing/300 | 24 | dp | `tokens.component.button.spinnerSizeMd` |
+| `component/button/spinner/size/sm` | `spacing/250` | spacing/250 | 20 | dp | `tokens.component.button.spinnerSizeSm` |
 | `component/modal-header/close-action/background` | `color/background-surface/2` | color/background-surface/2 | `0xFFE7EFFC` (#E7EFFC) | cor ARGB | `tokens.component.modalHeader.closeActionBackground` |
 | `component/modal-header/close-action/radius` | `border/radius/full` | border/radius/full | 9999 (full) | dp | `tokens.component.modalHeader.closeActionRadius` |
 | `component/modal-header/close-action/size-mobile` | `32` | literal | 32 | dp | `tokens.component.modalHeader.closeActionSizeMobile` |
@@ -37,6 +43,16 @@
 | `component/verification-code-input-item/container/radius` | `border/radius/300` | border/radius/300 | 12 | dp | `tokens.component.verificationCodeInputItem.containerRadius` |
 | `component/verification-code-input-item/container/height` | `48` | literal | 48 | dp | `tokens.component.verificationCodeInputItem.containerHeight` |
 | `component/verification-code-input-item/container/border-color` | `color/border/1` | color/border/1 | `0xFF727688` (#727688) | cor ARGB | `tokens.component.verificationCodeInputItem.containerBorderColor` |
+| `component/loading-spinner/size/lg` | `spacing/1000` | spacing/1000 | 80 | dp | `tokens.component.loadingSpinner.sizeLg` |
+| `component/loading-spinner/size/md` | `spacing/800` | spacing/800 | 64 | dp | `tokens.component.loadingSpinner.sizeMd` |
+| `component/loading-spinner/size/sm` | `spacing/400` | spacing/400 | 32 | dp | `tokens.component.loadingSpinner.sizeSm` |
+| `component/loading-spinner/size/xs` | `spacing/300` | spacing/300 | 24 | dp | `tokens.component.loadingSpinner.sizeXs` |
+| `component/loading-spinner/ring/thickness/lg` | `14` | literal | 14 | dp | `tokens.component.loadingSpinner.ringThicknessLg` |
+| `component/loading-spinner/ring/thickness/md` | `14` | literal | 14 | dp | `tokens.component.loadingSpinner.ringThicknessMd` |
+| `component/loading-spinner/ring/thickness/sm` | `18` | literal | 18 | dp | `tokens.component.loadingSpinner.ringThicknessSm` |
+| `component/loading-spinner/ring/thickness/xs` | `18` | literal | 18 | dp | `tokens.component.loadingSpinner.ringThicknessXs` |
+| `component/loading-spinner/spin/portion` | `67.066` | literal | 67.066 | dp | `tokens.component.loadingSpinner.spinPortion` |
+| `component/banner/icon/size` | `18` | literal | 18 | dp | `tokens.component.banner.iconSize` |
 
 Tokens do product-theme ausentes em `tokens.component` do seed (só em `meta.productTheme`): 0.
 

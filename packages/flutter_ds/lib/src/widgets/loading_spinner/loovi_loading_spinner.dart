@@ -56,43 +56,51 @@ class LooviLoadingSpinner extends StatefulWidget {
   final Color? trackColor;
 
   /// Indicator override for composition (Button paints its intent fill).
-  /// Default `color/border-feedback/primary`.
+  /// Default `color/actions/primary`.
   final Color? indicatorColor;
 
-  /// Figma box of [size].
+  /// Figma box of [size] (`component/loading-spinner/size/*`).
   static double boxFor(LooviTokens t, LooviLoadingSpinnerSize size) => switch (size) {
-        LooviLoadingSpinnerSize.lg => t.spacing.s1000,
-        LooviLoadingSpinnerSize.md => t.spacing.s800,
-        LooviLoadingSpinnerSize.sm => t.spacing.s400,
-        LooviLoadingSpinnerSize.xs => t.spacing.s300,
+        LooviLoadingSpinnerSize.lg => t.component.loadingSpinner.sizeLg,
+        LooviLoadingSpinnerSize.md => t.component.loadingSpinner.sizeMd,
+        LooviLoadingSpinnerSize.sm => t.component.loadingSpinner.sizeSm,
+        LooviLoadingSpinnerSize.xs => t.component.loadingSpinner.sizeXs,
       };
 
-  /// Ring thickness as a fraction of the box (Figma geometry, no token).
-  static double strokeFactorFor(LooviLoadingSpinnerSize size) => switch (size) {
-        LooviLoadingSpinnerSize.lg || LooviLoadingSpinnerSize.md => 0.14,
-        LooviLoadingSpinnerSize.sm || LooviLoadingSpinnerSize.xs => 0.18,
-      };
+  /// Ring thickness as a fraction of the box
+  /// (`component/loading-spinner/ring/thickness/*`, published in %).
+  static double strokeFactorFor(LooviTokens t, LooviLoadingSpinnerSize size) => switch (size) {
+        LooviLoadingSpinnerSize.lg => t.component.loadingSpinner.ringThicknessLg,
+        LooviLoadingSpinnerSize.md => t.component.loadingSpinner.ringThicknessMd,
+        LooviLoadingSpinnerSize.sm => t.component.loadingSpinner.ringThicknessSm,
+        LooviLoadingSpinnerSize.xs => t.component.loadingSpinner.ringThicknessXs,
+      } /
+      100;
 
-  /// One loop of the Figma keyframes.
-  static const Duration period = Duration(milliseconds: 1200);
+  /// One loop of the Figma keyframes (`motion/duration/loading-cycle`).
+  static Duration periodOf(LooviTokens t) => t.duration.loadingCycle;
 
-  /// Fraction of [period] spent turning (then the indicator holds).
-  static const double turnFraction = 0.67066;
+  /// Fraction of the period spent turning, linear, then the indicator holds
+  /// (`component/loading-spinner/spin/portion`, published in %).
+  static double turnFractionOf(LooviTokens t) => t.component.loadingSpinner.spinPortion / 100;
 
   @override
   State<LooviLoadingSpinner> createState() => _LooviLoadingSpinnerState();
 }
 
 class _LooviLoadingSpinnerState extends State<LooviLoadingSpinner> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(vsync: this, duration: LooviLoadingSpinner.period);
-  late final Animation<double> _turns = CurvedAnimation(
-    parent: _controller,
-    curve: const Interval(0, LooviLoadingSpinner.turnFraction),
-  );
+  late final AnimationController _controller = AnimationController(vsync: this);
+  late Animation<double> _turns = _controller;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final t = LooviTokens.of(context);
+    _controller.duration = LooviLoadingSpinner.periodOf(t);
+    _turns = CurvedAnimation(
+      parent: _controller,
+      curve: Interval(0, LooviLoadingSpinner.turnFractionOf(t), curve: t.easing.linear),
+    );
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     if (reduceMotion) {
       _controller.stop();
@@ -112,7 +120,7 @@ class _LooviLoadingSpinnerState extends State<LooviLoadingSpinner> with SingleTi
   Widget build(BuildContext context) {
     final t = LooviTokens.of(context);
     final box = widget.dimension ?? LooviLoadingSpinner.boxFor(t, widget.size);
-    final stroke = box * LooviLoadingSpinner.strokeFactorFor(widget.size);
+    final stroke = box * LooviLoadingSpinner.strokeFactorFor(t, widget.size);
     final indicator = widget.indicatorColor ?? t.color.actionsPrimary;
     final spinner = SizedBox.square(
       dimension: box,

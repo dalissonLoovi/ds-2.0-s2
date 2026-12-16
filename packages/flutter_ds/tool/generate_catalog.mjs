@@ -35,7 +35,7 @@ const NOT_APP = new Set([
   'NavigationDrawerItem', 'Breadcrumb', 'BreadcrumbItem', 'Table', 'TableRow', 'TableCell',
   'TableExpandCell', 'TableSkeleton', 'Pagination', 'PaginationItem', 'PaginationSelectMenu',
   'PaginationSelectMenuItem', 'PaginationSelectInput', 'CommentItem', 'Keyboard', 'SearchViewModal',
-  'DividerVertical', 'Calendar', 'CalendarDay', 'CalendarPeriodNav',
+  'Calendar', 'CalendarDay', 'CalendarPeriodNav',
 ]);
 
 const dartStr = (s) => `'${String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\$/g, '\\$').replace(/\n/g, '\\n')}'`;
