@@ -63,6 +63,10 @@ function walkLeafValues(obj, prefix, out, type) {
     if (value && typeof value === 'object' && value.$value != null) {
       let v = value.$value;
       if (typeof v === 'object') continue;
+      if (value.$type === 'number' && type === 'color') {
+        out.push({ path: next, cssVar: toCssVar(next), value: String(v / 100), type: 'opacity' });
+        continue;
+      }
       if (type === 'font-weight') {
         v = mapFontWeight(v);
       } else if (type === 'font-family') {

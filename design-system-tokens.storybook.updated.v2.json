@@ -769,9 +769,14 @@
             "Typography",
             "02. Product Theme"
         ],
-        "storybookUpdatedAt": "2026-12-15T20:07:31.123Z",
-        "storybookRevision": "2026-12-15-figma-contradictions",
+        "storybookUpdatedAt": "2026-12-16",
+        "storybookRevision": "2026-12-16-overlay-opacity-tokens",
         "changelog": [
+            {
+                "date": "2026-12-16",
+                "type": "tokens",
+                "summary": "Tokens + Figma: new semantic FLOAT variables interactive/overlay-opacity/hover|selected|pressed (8 · 12 · 16 %, scope OPACITY) — the code state-layer opacities of saturated fills (Button solid) are now published tokens instead of numbers fixed in code. Exported in foundation.resolved.json (opacity group, % + alpha), tokens.css and loovi_tokens (LooviOpacity); Flutter LooviStateLayer reads them. No visual change."
+            },
             {
                 "date": "2026-12-15",
                 "type": "docs",
@@ -3894,6 +3899,23 @@
                 "$type": "color",
                 "$value": "#84FAAC",
                 "$description": "export: interactive-success-surface | success validation background for inputs and interactive controls. Not for Banner/page alerts."
+            },
+            "overlay-opacity": {
+                "hover": {
+                    "$type": "number",
+                    "$value": 8,
+                    "$description": "export: interactive-overlay-opacity-hover | opacity in % of interactive/overlay blended over a saturated fill for the hover state layer in code (Button solid and other saturated fills). Figma draws the state with interactive/* + Plus Darker."
+                },
+                "selected": {
+                    "$type": "number",
+                    "$value": 12,
+                    "$description": "export: interactive-overlay-opacity-selected | opacity in % of interactive/overlay blended over a saturated fill for the selected state layer in code (Button solid and other saturated fills). Figma draws the state with interactive/* + Plus Darker."
+                },
+                "pressed": {
+                    "$type": "number",
+                    "$value": 16,
+                    "$description": "export: interactive-overlay-opacity-pressed | opacity in % of interactive/overlay blended over a saturated fill for the pressed state layer in code (Button solid and other saturated fills). Figma draws the state with interactive/* + Plus Darker."
+                }
             }
         },
         "letter-spacing": {
@@ -7126,7 +7148,7 @@
                     "variant=solid intent=danger container color/actions/danger #D81C1A (5.12:1); label + icons text/on-color (was background-surface/0 / legacy Color/Content/Default Inverse).",
                     "variant=solid intent=secondary container color/actions/secondary (lavender-1) with label + icons text/primary (9.1:1) — on-color failed (1.8:1).",
                     "variant=solid intent=success container color/actions/success; label text/on-color directly (not component/button/label/color, which is text/primary in site-loovi).",
-                    "variant=solid hover|pressed|selected state layer: interactive/hover|pressed|selected with LINEAR_BURN (Plus Darker). primary|danger: second fill; success|secondary: absolute stateOverlay rectangle with node blendMode (Plugin API cannot write blend on variable-bound paints; paint opacity is dropped in library instances). Code: darken toward interactive/overlay (hover 8% · selected 12% · pressed 16%).",
+                    "variant=solid hover|pressed|selected state layer: interactive/hover|pressed|selected with LINEAR_BURN (Plus Darker). primary|danger: second fill; success|secondary: absolute stateOverlay rectangle with node blendMode (Plugin API cannot write blend on variable-bound paints; paint opacity is dropped in library instances). Code: darken toward interactive/overlay at interactive/overlay-opacity/hover|selected|pressed (8 · 12 · 16 %).",
                     "Legacy remote variables (Color/Content*, Color/Interactive*) removed from Button icons on 2026-11-23 — icons next to a label: feedback/{status}; disabled: interactive/*-surface; ghost → text/placeholder."
                 ],
                 "accessibility": "Buttons must support keyboard activation, visible focus and disabled semantics. Loading actions should prevent duplicate activation and expose busy state in implementation.",
@@ -12467,6 +12489,7 @@
             }
         },
         "recentUpdates": [
+            "Tokens + Figma: new semantic FLOAT variables interactive/overlay-opacity/hover|selected|pressed (8 · 12 · 16 %, scope OPACITY) — the code state-layer opacities of saturated fills (Button solid) are now published tokens instead of numbers fixed in code. Exported in foundation.resolved.json (opacity group, % + alpha), tokens.css and loovi_tokens (LooviOpacity); Flutter LooviStateLayer reads them. No visual change.",
             "Docs + Figma: seed contradictions closed against Figma — Button outline/text success|danger label = text/{status}; CardElevatedItem resting and hover = effects/elevation/1 (was color/elevation/2 · /6), dragged elevation/2; ListItem contentRow padding 8 (1-/2-line) and 12 (3-line), trailingSlot gap bound to spacing/100 (was raw 10), divider instance back to 1px (was 2); Input icons text/primary on every state; InputPassword radius = component/input/field/radius; AppHeader profileMenu has no border; LoadingSpinner Flutter indicator uses color/actions/primary (same value).",
             "Docs: VerificationCodeInput(Item) focus ring documented as color/elevation/focus (kebab-case); effects/effect/focus inner band color synced with Figma (#FCFCFE, was #FFFFFF in the seed) — used by Button and NavigationBarItem keyboard focus.",
             "New machine-readable export packages/tokens/foundation.resolved.json (versioned): every non-component token by its public S2 name — semantic colors, text, feedback, interactive, spacing, radius, border width, breakpoints, 50 typography styles, effects and primitive palette — resolved. Pairs with product-theme.resolved.json; exported by @ds/tokens.",

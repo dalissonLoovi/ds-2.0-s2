@@ -126,7 +126,8 @@ const groups = {
   color: leaves(T.color, 'color'),
   text: leaves(T.text, 'text'),
   feedback: leaves(T.feedback, 'feedback'),
-  interactive: leaves(T.interactive, 'interactive'),
+  interactive: leaves(T.interactive, 'interactive').filter((e) => e.type === 'color'),
+  opacity: leaves(T.interactive, 'interactive').filter((e) => e.type === 'number'),
   primitive: leaves(T['primitive-colors'], 'primitive-colors'),
   spacing: leaves(T.spacing, 'spacing'),
   radius: leaves(T.border?.radius, 'border/radius'),
@@ -268,6 +269,8 @@ emitValueClass('LooviRadius', 'Corner radius in logical px (`border/radius/*`). 
   groups.radius.map((e) => ({ ...e, id: camel(strip(e.path, 'border/radius')) })), 'double', num);
 emitValueClass('LooviBorderWidth', 'Border widths in logical px (`border/width/*`).',
   groups.borderWidth.map((e) => ({ ...e, id: camel(strip(e.path, 'border/width')) })), 'double', num);
+emitValueClass('LooviOpacity', 'State-layer opacities as alpha 0–1 (`interactive/overlay-opacity/*`, Figma stores %).',
+  groups.opacity.map((e) => ({ ...e, id: camel(strip(e.path, 'interactive/overlay-opacity')) })), 'double', (v) => num(v / 100));
 emitValueClass('LooviBreakpoints', 'Breakpoints in logical px (`breakpoint/*`). Not emitted in tokens.css yet.',
   groups.breakpoint.map((e) => ({ ...e, id: camel(strip(e.path, 'breakpoint')) })), 'double', num);
 
@@ -468,6 +471,7 @@ const foundation = {
     color: 'hex #RRGGBB[AA] + argb 0xAARRGGBB',
     dimension: 'px / dp (9999 = full / pill)',
     typography: 'px; lineHeight in px; fontWeight CSS number; letterSpacing in px',
+    opacity: 'value in % (as in Figma) + alpha 0–1',
     effects: 'Figma layers: blur radius, offset, spread in px; inner = INNER_SHADOW',
   },
   note: 'Semantic tokens (color, text, feedback, interactive) are what components use. primitive-colors is the raw palette — never bind components to it.',
@@ -479,6 +483,7 @@ const foundation = {
   radius: byPath(groups.radius, dimOut),
   borderWidth: byPath(groups.borderWidth, dimOut),
   breakpoint: byPath(groups.breakpoint, dimOut),
+  opacity: byPath(groups.opacity, (v) => ({ value: v, alpha: Math.round(v) / 100 })),
   typography: Object.fromEntries(
     typo.map((t) => [
       `typography/${t.path}`,

@@ -12,7 +12,7 @@ The lists below are truncated for readability. Full history lives in `design-sys
 
 ## Recent updates
 
-_Showing 20 of 294._
+_Showing 20 of 295._
 
 - **update:** 
 - **update:** 
@@ -37,7 +37,11 @@ _Showing 20 of 294._
 
 ## History
 
-_Showing 40 of 291, grouped by date._
+_Showing 40 of 292, grouped by date._
+
+### 2026-12-16
+
+- **tokens:** Tokens + Figma: new semantic FLOAT variables interactive/overlay-opacity/hover|selected|pressed (8 · 12 · 16 %, scope OPACITY) — the code state-layer opacities of saturated fills (Button solid) are now published tokens instead of numbers fixed in code. Exported in foundation.resolved.json (opacity group, % + alpha), tokens.css and loovi_tokens (LooviOpacity); Flutter LooviStateLayer reads them. No visual change.
 
 ### 2026-12-15
 
@@ -122,4 +126,3 @@ _Showing 40 of 291, grouped by date._
 ### 2026-08-26
 
 - **storybook-input-visual-react-audit:** Input visual audit apply: FieldFrame outlined shell (floating label + cutout, h=56, content modes, error icon always, state/appearance tokens, product-theme radius vars); propagated to InputSelect/Number/Password/TextArea/DatePicker/Autocomplete; Storybook product-theme toolbar.
-- **storybook-button-visual-react-audit:** Button React visual audit apply: loading spinner-only (hide label/icons); loading state keeps intent colors (no disabled opacity); default trailingIcon chevron-right-outline; typography sizes bind body/small|medium|large medium tokens; Code Connect loading prop; stories Loading + TrailingIcon.

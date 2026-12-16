@@ -18,20 +18,22 @@ Color looviPlusDarker(Color dst, Color src) => Color.from(
     );
 
 /// Interaction state layer of a saturated fill (Button solid), seed
-/// `Button.tokenRules`: "darken toward interactive/overlay (hover 8% ·
-/// selected 12% · pressed 16%)". There is no opacity token, so the alphas
-/// live here, once.
+/// `Button.tokenRules`: darken toward `interactive/overlay` at
+/// `interactive/overlay-opacity/hover|selected|pressed`.
 enum LooviStateLayer {
-  hover(0.08),
-  selected(0.12),
-  pressed(0.16);
+  hover,
+  selected,
+  pressed;
 
-  const LooviStateLayer(this.opacity);
-
-  /// Alpha of `interactive/overlay` blended over the base fill.
-  final double opacity;
+  /// Alpha of `interactive/overlay` blended over the base fill
+  /// (`interactive/overlay-opacity/*`).
+  double opacityOf(LooviTokens t) => switch (this) {
+        LooviStateLayer.hover => t.opacity.hover,
+        LooviStateLayer.selected => t.opacity.selected,
+        LooviStateLayer.pressed => t.opacity.pressed,
+      };
 }
 
 /// [base] darkened toward `interactive/overlay` by the [layer] alpha.
 Color looviStateLayer(LooviTokens t, Color base, LooviStateLayer layer) =>
-    Color.alphaBlend(t.interactive.overlay.withValues(alpha: layer.opacity), base);
+    Color.alphaBlend(t.interactive.overlay.withValues(alpha: layer.opacityOf(t)), base);

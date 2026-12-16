@@ -1,6 +1,6 @@
 # loovi_tokens — mode `app-cliente` resolvido
 
-> Gerado por `tool/generate_tokens.mjs` a partir do seed (revision `2026-12-15-figma-contradictions`). Não editar à mão.
+> Gerado por `tool/generate_tokens.mjs` a partir do seed (revision `2026-12-16-overlay-opacity-tokens`). Não editar à mão.
 
 | Path | Alias (seed) | Cadeia | Valor final | Unidade | Dart |
 | --- | --- | --- | --- | --- | --- |
